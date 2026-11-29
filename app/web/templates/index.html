@@ -1,80 +1,106 @@
 {% extends "base.html" %}
 
-{% block title %}Beranda — ProjectPulse{% endblock %}
+{% block title %}ProjectPulse — Cek Kesehatan Proyek Perangkat Lunak{% endblock %}
 
 {% block content %}
-<section class="hero-section">
-    <h1 class="hero-title">ProjectPulse</h1>
-    <p class="hero-subtitle">
-        Menilai kesehatan proyek perangkat lunak dari dua sisi: 
-        <strong>kecepatan</strong> (estimasi durasi kalender &amp; usaha tim) dan 
-        <strong>suasana tim/pengguna</strong> (analisis sentimen komentar issue &amp; PR).
-    </p>
-    <div class="hero-badges">
-        <span class="badge badge-success">&bull; Status: Milestone M6 Aktif</span>
-        <span class="badge">SQLite WAL Mode</span>
-        <span class="badge">Flask Web</span>
-        <span class="badge">Telegram Bot</span>
-        <span class="badge">Incremental Scraper</span>
-    </div>
-</section>
-
-<section class="grid-cards">
-    <article class="card">
-        <h2 class="card-title">Chatbot PM-Bot</h2>
-        <p class="card-text">
-            Asisten cerdas rule-based untuk metodologi manajemen proyek, estimasi, dan pemantauan sentimen repositori secara interaktif.
+<section class="home-hero" aria-labelledby="home-hero-title">
+    <div class="home-hero-left">
+        <h1 id="home-hero-title" class="home-title">Cek kesehatan proyek perangkat lunak, dari rencana sampai suasana tim</h1>
+        <p class="home-subtitle">
+            ProjectPulse membantu menghitung usaha proyek dan memantau komentar di repositori GitHub, supaya kamu tahu lebih awal kalau proyek mulai bermasalah.
         </p>
-        <a href="{{ url_for('main.chat_page') }}" class="btn btn-primary">Buka Chatbot &rarr;</a>
-    </article>
 
-    <article class="card">
-        <h2 class="card-title">Estimasi Proyek</h2>
-        <p class="card-text">
-            Dua model regresi linear berdampingan: Model A (durasi kalender dari data repositori GitHub) dan Model B (usaha dari benchmark NASA93 COCOMO).
-        </p>
-        <a href="{{ url_for('main.estimate_page') }}" class="btn btn-primary">Kalkulator Estimasi &rarr;</a>
-    </article>
+        <form action="{{ url_for('main.chat_page') }}" method="get" class="home-ask-form" role="search">
+            <label for="home-ask-input" class="sr-only" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0);">
+                Tanya sesuatu tentang manajemen proyek
+            </label>
+            <input
+                type="text"
+                id="home-ask-input"
+                name="q"
+                class="home-ask-input"
+                placeholder="Tanya sesuatu tentang manajemen proyek"
+                maxlength="500"
+                autocomplete="off"
+                required
+            />
+            <button type="submit" class="home-btn">Tanya PM-Bot</button>
+        </form>
 
-    <article class="card">
-        <h2 class="card-title">Pulse Repositori</h2>
-        <p class="card-text">
-            Pantau sentimen komentar issue dan review PR terkini berbahasa Inggris menggunakan VADER leksikon teknis dan tren 30 hari.
-        </p>
-        <a href="{{ url_for('main.repos_page') }}" class="btn btn-primary">Lihat Sentimen &rarr;</a>
-    </article>
-
-    <article class="card">
-        <h2 class="card-title">Dashboard Visual</h2>
-        <p class="card-text">
-            Visualisasi data komprehensif dengan Chart.js: ringkasan sentimen, tren bulanan, evaluasi model regresi, dan status penjadwal harian.
-        </p>
-        <a href="{{ url_for('main.dashboard_page') }}" class="btn btn-primary">Lihat Dashboard &rarr;</a>
-    </article>
-</section>
-
-<section class="system-status">
-    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Informasi Lingkungan &amp; Basis Data</h3>
-    <p style="font-size: 0.9rem; color: var(--text-muted);">
-        ProjectPulse berjalan dalam arsitektur tiga proses mandiri (Web, Bot Telegram, dan Penjadwal Scraping) yang berbagi basis data SQLite berkinerja tinggi.
-    </p>
-    <div class="status-grid">
-        <div class="status-item">
-            <div class="status-label">Database Path</div>
-            <div class="status-val">{{ db_path }}</div>
-        </div>
-        <div class="status-item">
-            <div class="status-label">Journal Mode</div>
-            <div class="status-val">{{ journal_mode | upper }}</div>
-        </div>
-        <div class="status-item">
-            <div class="status-label">Foreign Keys</div>
-            <div class="status-val">{{ "Aktif" if foreign_keys else "Nonaktif" }}</div>
-        </div>
-        <div class="status-item">
-            <div class="status-label">Zona Waktu</div>
-            <div class="status-val">{{ timezone }}</div>
+        <div class="home-examples">
+            <span class="home-examples-label">Pertanyaan yang sering muncul:</span>
+            <div class="home-examples-links">
+                <a href="{{ url_for('main.chat_page', q='Apa bedanya Agile dan Waterfall?') }}">Apa bedanya Agile dan Waterfall?</a>
+                <a href="{{ url_for('main.chat_page', q='Apa saja fase proyek?') }}">Apa saja fase proyek?</a>
+                <a href="{{ url_for('main.chat_page', q='Apa itu risk register?') }}">Apa itu risk register?</a>
+            </div>
         </div>
     </div>
+
+    <aside class="home-board" aria-labelledby="home-board-title">
+        <h2 id="home-board-title" class="home-board-title">Kondisi repositori yang dipantau</h2>
+        <p class="home-board-updated">Diperbarui {{ last_updated }}</p>
+
+        {% if repo_summaries %}
+        <ul class="home-board-list">
+            {% for r in repo_summaries %}
+            <li class="home-board-row">
+                <div class="home-board-top">
+                    <a href="{{ url_for('main.health_page', repo=r.full_name) }}" class="home-board-repo">
+                        <span class="home-lamp home-lamp-{{ r.status }}" aria-hidden="true"></span>
+                        <span>{{ r.full_name }}</span>
+                    </a>
+                    <span class="home-status-text">{{ r.status_label }}</span>
+                </div>
+                <p class="home-board-reason">{{ r.reason }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        {% if has_more_repos %}
+        <a href="{{ url_for('main.health_page') }}" class="home-board-all">Lihat semua kondisi</a>
+        {% endif %}
+        {% else %}
+        <p class="home-board-empty">Belum ada repositori yang dipantau. Admin dapat menambahkannya di halaman Admin.</p>
+        {% endif %}
+    </aside>
 </section>
+
+<section class="home-start-section" aria-labelledby="home-start-heading">
+    <h2 id="home-start-heading" class="home-start-heading">Mulai dari mana?</h2>
+    <ul class="home-start-list">
+        <li class="home-start-item">
+            <div class="home-start-info">
+                <h3 class="home-start-name">Hitung estimasi</h3>
+                <p class="home-start-desc">Masukkan ukuran proyek, jumlah anggota, dan pengalaman tim. Hasilnya berupa usaha dalam person-bulan.</p>
+                <p class="home-start-note">Indikatif; berdasarkan data proyek NASA 1971–1987.</p>
+            </div>
+            <a href="{{ url_for('main.estimate_page') }}" class="home-btn">Hitung estimasi</a>
+        </li>
+        <li class="home-start-item">
+            <div class="home-start-info">
+                <h3 class="home-start-name">Lihat kesehatan repositori</h3>
+                <p class="home-start-desc">Lihat kecepatan dan suasana tim sebuah repositori dalam satu halaman.</p>
+            </div>
+            <a href="{{ url_for('main.health_page') }}" class="home-btn">Lihat kesehatan</a>
+        </li>
+        <li class="home-start-item">
+            <div class="home-start-info">
+                <h3 class="home-start-name">Baca sentimen komentar</h3>
+                <p class="home-start-desc">Baca ringkasan nada komentar di issue dan pull request.</p>
+            </div>
+            <a href="{{ url_for('main.repos_page') }}" class="home-btn">Baca sentimen</a>
+        </li>
+        <li class="home-start-item">
+            <div class="home-start-info">
+                <h3 class="home-start-name">Buka dashboard</h3>
+                <p class="home-start-desc">Lihat grafik, hasil evaluasi, dan riwayat alert.</p>
+            </div>
+            <a href="{{ url_for('main.dashboard_page') }}" class="home-btn">Buka dashboard</a>
+        </li>
+    </ul>
+</section>
+
+<p class="home-footnote">
+    Estimasi dan indikator kesehatan membantu diskusi dan bukan prediksi yang tervalidasi.
+</p>
 {% endblock %}

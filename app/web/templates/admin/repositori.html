@@ -42,7 +42,7 @@
                         <th style="padding: 0.5rem;">Nama Repositori</th>
                         <th style="padding: 0.5rem;">Status Aktif</th>
                         <th style="padding: 0.5rem;">Snapshot Terakhir</th>
-                        <th style="padding: 0.5rem; width: 120px;">Tindakan</th>
+                        <th style="padding: 0.5rem; width: 220px;">Tindakan</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -58,17 +58,25 @@
                         </td>
                         <td style="padding: 0.5rem; color: var(--text-muted);">{{ r.last_snapshot }}</td>
                         <td style="padding: 0.5rem;">
-                            <form method="POST" action="{{ url_for('admin.toggle_repo') }}" style="margin: 0;">
-                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-                                <input type="hidden" name="repo_id" value="{{ r.id }}">
-                                {% if r.active %}
-                                <input type="hidden" name="active" value="0">
-                                <button type="submit" class="btn btn-outline" style="padding: 0.25rem 0.6rem; font-size: 0.8rem;">Nonaktifkan</button>
-                                {% else %}
-                                <input type="hidden" name="active" value="1">
-                                <button type="submit" class="btn btn-outline" style="padding: 0.25rem 0.6rem; font-size: 0.8rem;">Aktifkan</button>
+                            <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
+                                <form method="POST" action="{{ url_for('admin.toggle_repo') }}" style="margin: 0;">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                    <input type="hidden" name="repo_id" value="{{ r.id }}">
+                                    {% if r.active %}
+                                    <input type="hidden" name="active" value="0">
+                                    <button type="submit" class="btn btn-outline" style="padding: 0.25rem 0.6rem; font-size: 0.8rem;">Nonaktifkan</button>
+                                    {% else %}
+                                    <input type="hidden" name="active" value="1">
+                                    <button type="submit" class="btn btn-outline" style="padding: 0.25rem 0.6rem; font-size: 0.8rem;">Aktifkan</button>
+                                    {% endif %}
+                                </form>
+                                {% if not r.active %}
+                                <a href="{{ url_for('admin.delete_repo_confirm', repo_id=r.id) }}" class="btn btn-outline"
+                                   style="padding: 0.25rem 0.6rem; font-size: 0.8rem; color: #dc2626; border-color: #fca5a5; text-decoration: none;">
+                                    Hapus permanen
+                                </a>
                                 {% endif %}
-                            </form>
+                            </div>
                         </td>
                     </tr>
                     {% endfor %}
@@ -140,6 +148,45 @@
         </div>
         {% else %}
         <p style="text-align: center; color: var(--text-muted); padding: 1.5rem;">Berkas <code>data/training_repos.json</code> belum diisi.</p>
+        {% endif %}
+    </div>
+
+    <!-- Bagian Catatan Audit Admin -->
+    <div class="card" style="margin: 0;">
+        <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+            Catatan Audit Admin (20 Terbaru)
+        </h3>
+        {% if audit_logs %}
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left;">
+                <thead>
+                    <tr style="background-color: #f8fafc; border-bottom: 2px solid var(--border-color);">
+                        <th style="padding: 0.5rem;">Waktu</th>
+                        <th style="padding: 0.5rem;">Aksi</th>
+                        <th style="padding: 0.5rem;">Target</th>
+                        <th style="padding: 0.5rem;">Detail</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in audit_logs %}
+                    <tr style="border-bottom: 1px solid var(--border-color);">
+                        <td style="padding: 0.5rem; color: var(--text-muted);">{{ log.created_at }}</td>
+                        <td style="padding: 0.5rem;"><code>{{ log.action }}</code></td>
+                        <td style="padding: 0.5rem; font-weight: 600;">{{ log.target }}</td>
+                        <td style="padding: 0.5rem; color: var(--text-muted); font-size: 0.8rem;">
+                            Komentar: {{ log.detail.get('comments', 0) }},
+                            Hari ringkasan: {{ log.detail.get('daily_stats', 0) }},
+                            Alert: {{ log.detail.get('alerts', 0) }},
+                            Snapshot: {{ log.detail.get('snapshots', 0) }},
+                            Watchlist: {{ log.detail.get('watchlist', 0) }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p style="text-align: center; color: var(--text-muted); padding: 1rem;">Belum ada catatan audit admin.</p>
         {% endif %}
     </div>
 </div>

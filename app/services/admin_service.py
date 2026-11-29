@@ -7,7 +7,7 @@ from typing import Any
 
 from app import config
 from app.chatbot.engine import DEFAULT_INTENTS_PATH, load_intents
-from app.db import connection, repos_repo
+from app.db import admin_audit_repo, connection, repos_repo
 from app.services import scrape_service
 
 TRAINING_REPOS_PATH = config.BASE_DIR / "data" / "training_repos.json"
@@ -102,6 +102,7 @@ def get_repos_admin_data(db_path: str | Path | None = None) -> dict[str, Any]:
             "FROM training_rows t JOIN repos r ON t.repo_id = r.id"
         ).fetchall()
         rows_by_name = {tr["full_name"]: dict(tr) for tr in training_rows}
+        audit_logs = admin_audit_repo.list_recent_audits(conn, limit=20)
 
     training_specs = _load_training_specs(rows_by_name)
     monitor_names = {r["full_name"].lower() for r in monitor_repos}
@@ -113,6 +114,7 @@ def get_repos_admin_data(db_path: str | Path | None = None) -> dict[str, Any]:
         "training_specs": training_specs,
         "duplicate_warning": duplicates,
         "max_monitor_repos": config.MAX_MONITOR_REPOS,
+        "audit_logs": audit_logs,
     }
 
 

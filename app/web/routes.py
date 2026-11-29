@@ -20,28 +20,46 @@ def _get_session_id() -> str:
     return session["sid"]
 
 
+def _format_last_updated(db_target: str | None) -> str:
+    """Mengambil waktu eksekusi job_runs berhasil terbaru dalam zona waktu aplikasi."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+
+    try:
+        with get_connection(db_target) as conn:
+            row = conn.execute(
+                "SELECT finished_at, started_at FROM job_runs WHERE status = 'berhasil' ORDER BY id DESC LIMIT 1"
+            ).fetchone()
+        if not row:
+            return "Belum pernah diperbarui"
+        raw_ts = row["finished_at"] or row["started_at"]
+        if not raw_ts:
+            return "Belum pernah diperbarui"
+        dt = datetime.fromisoformat(str(raw_ts).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        tz = ZoneInfo(config.TIMEZONE)
+        return dt.astimezone(tz).strftime("%d-%m-%Y %H:%M") + f" ({config.TIMEZONE})"
+    except Exception:
+        return "Belum pernah diperbarui"
+
+
 @main_bp.route("/")
 def index() -> str:
-    """Menampilkan halaman beranda aplikasi dengan informasi status sistem."""
-    journal_mode = "unknown"
-    foreign_keys = 0
+    """Menampilkan halaman beranda baru dengan kolom tanya dan papan kondisi repositori."""
+    from app.services import health_service
+
+    db_target = current_app.config.get("DATABASE_PATH")
     try:
-        with get_connection() as conn:
-            row_jm = conn.execute("PRAGMA journal_mode;").fetchone()
-            if row_jm:
-                journal_mode = row_jm[0]
-            row_fk = conn.execute("PRAGMA foreign_keys;").fetchone()
-            if row_fk:
-                foreign_keys = int(row_fk[0])
+        all_summaries = health_service.list_summaries(db_path=db_target)
     except Exception:
-        journal_mode = "error"
+        all_summaries = []
 
     return render_template(
         "index.html",
-        db_path=config.DATABASE_PATH,
-        journal_mode=journal_mode,
-        foreign_keys=foreign_keys,
-        timezone=config.TIMEZONE,
+        repo_summaries=all_summaries[:6],
+        has_more_repos=len(all_summaries) > 6,
+        last_updated=_format_last_updated(db_target),
     )
 
 
@@ -50,11 +68,13 @@ def chat_page() -> str:
     """Menampilkan halaman interaktif chatbot PM-Bot."""
     _get_session_id()
     intents_data = load_intents()
+    prefill = request.args.get("q", "").strip()[:config.MAX_MESSAGE_LEN]
     return render_template(
         "chat.html",
         bot_name=intents_data.get("bot_name", "PM-Bot"),
         greeting=intents_data.get("greeting", "Halo! Ada yang bisa saya bantu?"),
         suggestions=intents_data.get("suggestions", []),
+        prefill_query=prefill,
     )
 
 
@@ -217,7 +237,7 @@ def api_health() -> tuple[Response, int]:
     db_target = current_app.config.get("DATABASE_PATH")
     detail = health_service.get_repo_health_detail(repo_param, db_path=db_target)
     if not detail:
-        return jsonify({"error": "repo_not_found", "pesan": f"Repositori '{repo_param}' tidak ditemukan."}), 404
+        return jsonify({"error": "repositori_tidak_ditemukan", "pesan": f"Repositori '{repo_param}' tidak ditemukan."}), 404
 
     return jsonify(detail), 200
 

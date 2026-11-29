@@ -1,11 +1,24 @@
 comment_id,text,label
-26,"Merged, thank you.
+76,I see this has now been fixed on `master` in `ad532605` and #1779 has been closed. I'm closing this PR as superseded. Thanks!,
+128,"In many cases, users' preferences and workflow that are too niche are over-designed for the App, adding unnecessary complexity. And over-design may create obstacles for other users.
 
-The check is the right one, including the `keyCode === 229` fallback, and you applied it consistently across all seven input sites instead of just the one that bit you. The acceptance test is appreciated too.
+Usually you should first think of ways to improve your workflow. For example, you can export in batches or process it again after exporting.
 
-This matters more than it might look. We recently filled in the missing translations for Japanese, Korean and Chinese, so we expect more people typing with an IME, and a swallowed Enter mid composition is a miserable first impression.
-",
-102,"Removing --prod was left over from my troubleshooting (I tried that first based on the earlier suggestion here, and it didn't help). The actual fix is only the HOME line. I've since tested ExecStart=/usr/bin/node app.js --prod together with Environment=HOME=/root and it starts fine too. With Environment=NODE_ENV=production set, --prod is redundant anyway, since both put Sails in production mode, so either form works.",
-114,I might try https://github.com/pallets-eco/flask-security as a potential replacement.,
-119,"@joonass-visma I had the same issue, this is fixed in source by #436, but the published 2.6.1 bundles were built before that merge (headless/index.mjs is byte-identical to 2.6.0's), so it will be resolved once a rebuilt release ships 🙌 ",
-110,[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1824) <br/>All committers have signed the CLA.,
+This tool is mainly used to losslessly edit out the clips that need to be retained, rather than precisely trimming and merging different parts. Because the latter is prone to unexpected results without recoding.
+
+If you need a tool and user interaction that perfectly fits your workflow, I recommend that you make code-level changes yourself to make it exactly as you expect.",
+271,"closing since it's tracked in #1027. if you figure out which metadata DJI Studio needs, please post it there",
+169,"Have you read the extensive [documentations](https://github.com/mifi/lossless-cut/blob/master/docs/index.md) carefully written by the author?
+
+In any normal workflow, using the <kbd>i</kbd>, <kbd>o</kbd> and seek shortcuts is already very fast. If you need to do it in batches, you can just add markers through <kbd>+</kbd>, and then batch edit segments by expression. You can even do more bulk operations and exports via external scripts and [APIs](https://github.com/mifi/lossless-cut/blob/master/docs/api.md).
+
+For the requirements in your example you only need:
+- Add markers use <kbd>+</kbd> shortcut key
+- Right click and select [`Edit segments by expression`](https://github.com/mifi/lossless-cut/blob/master/docs/expressions.md#edit-segments-by-expression)
+- Convert markers to segments via expression:
+```js
+{ ...(segment.end == null && { start: segment.start - 15, end: segment.start + 15 }) }
+```",
+178,"> 21\. Alternatively you can just run the app with the built in and officially supported option `--disable-networking`
+
+Nobody will click this button on purpose, and nobody needs it. That does not belong in this app. What is actually the reason you added this button? Nobody will look any further at this webpage if they don't have the same opinion. And if they do, they have all that same info. Your webpage does not give any news to them. So you are just annoying everyone with this intrusive behavior. ",

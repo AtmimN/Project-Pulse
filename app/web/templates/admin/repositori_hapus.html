@@ -1,0 +1,57 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Hapus Permanen Repositori — Admin ProjectPulse{% endblock %}
+
+{% block admin_content %}
+<div class="card" style="max-width: 640px; margin: 0 auto;">
+    <h1 style="font-size: 1.35rem; margin-bottom: 0.75rem; color: #991b1b;">Hapus Permanen Repositori Pantau</h1>
+
+    {% if error %}
+    <div style="background-color: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 0.85rem 1rem; border-radius: 8px; margin-bottom: 1.25rem; font-size: 0.9rem;">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    {% if repo %}
+    <div style="background-color: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; padding: 1rem; border-radius: 8px; margin-bottom: 1.25rem; font-size: 0.9rem;">
+        <strong>Peringatan:</strong> Penghapusan ini <strong>tidak dapat dibatalkan</strong>. Seluruh data di bawah ini untuk repositori
+        <code>{{ repo.full_name }}</code> akan dihapus permanen dari database. Pelanggan bot Telegram tidak akan menerima pemberitahuan.
+    </div>
+
+    <div style="margin-bottom: 1.5rem;">
+        <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Ringkasan Data yang Akan Hilang</h3>
+        <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.9rem; line-height: 1.7;">
+            <li>Komentar issue &amp; PR: <strong>{{ counts.comments }}</strong></li>
+            <li>Hari ringkasan harian (<code>daily_stats</code>): <strong>{{ counts.daily_stats }}</strong></li>
+            <li>Riwayat alert: <strong>{{ counts.alerts }}</strong></li>
+            <li>Snapshot metrik git: <strong>{{ counts.snapshots }}</strong></li>
+            <li>Pelanggan yang memantau (<code>watchlist</code>): <strong>{{ counts.watchlist }}</strong></li>
+        </ul>
+    </div>
+
+    <form method="POST" action="{{ url_for('admin.delete_repo_confirm', repo_id=repo.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div style="margin-bottom: 1rem;">
+            <label for="confirm_name" style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem;">
+                Ketik nama lengkap repositori (<code>{{ repo.full_name }}</code>) untuk mengonfirmasi:
+            </label>
+            <input type="text" id="confirm_name" name="confirm_name" required autocomplete="off"
+                   placeholder="{{ repo.full_name }}"
+                   style="width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.9rem;">
+        </div>
+        <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <button type="submit" class="btn" style="background-color: #dc2626; color: #ffffff; border: none; padding: 0.5rem 1rem; font-size: 0.9rem; cursor: pointer;">
+                Hapus permanen
+            </button>
+            <a href="{{ url_for('admin.repos') }}" class="btn btn-outline" style="text-decoration: none; font-size: 0.9rem;">
+                Batal
+            </a>
+        </div>
+    </form>
+    {% else %}
+    <a href="{{ url_for('admin.repos') }}" class="btn btn-outline" style="text-decoration: none; font-size: 0.9rem;">
+        Kembali ke Kelola Repositori
+    </a>
+    {% endif %}
+</div>
+{% endblock %}

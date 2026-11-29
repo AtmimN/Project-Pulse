@@ -68,6 +68,7 @@ Kunci rancangan:
 8. `docs/instruction/09-pengujian-dod.md` — kasus uji dan Definition of Done
 9. `docs/instruction/08-git-workflow.md` — catatan untuk pemilik repositori (AI cukup membaca daftar milestone)
 10. `docs/instruction/10-revisi-m6.md` — revisi M6-rev; **menimpa** bagian `03`, `05`, dan `09` yang disebut di dalamnya
+11. `docs/instruction/11-revisi-ui-beranda-dan-hapus-repositori.md` — M8: beranda baru dan hapus repositori pantau; menimpa bagian `04`, `05`, `09`, dan `10` yang disebut di dalamnya
 
 ## 5. Urutan Pengerjaan
 
@@ -85,6 +86,7 @@ Kerjakan berurutan. Setelah tiap milestone selesai, **berhenti sebentar dan beri
 | M6 | Halaman Pulse Repositori, dashboard Chart.js, admin dan pemantauan | Semua halaman dan grafik berfungsi |
 | M6-rev | Estimasi hanya Model B, evaluasi durasi GitHub sebagai temuan, benchmark durasi, perbaikan scatter Model B, dan Kartu Kesehatan Repositori; lihat `10-revisi-m6.md`. Terapkan pada kode yang ada | Tes baru lulus; semua halaman dan grafik berfungsi |
 | M7 | Pengujian menyeluruh, README final, tinjauan akhir | Semua centang di `09-pengujian-dod.md` terpenuhi |
+| M8 | Beranda baru (tampilan dan teks), `/chat?q=`, dan hapus permanen repositori pantau lewat admin; lihat `11-revisi-ui-beranda-dan-hapus-repositori.md`. Terapkan pada kode yang ada | Tes baru lulus; beranda serasi dengan halaman lain |
 
 ## 6. Laporan Akhir
 

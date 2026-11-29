@@ -8,9 +8,8 @@ def test_index_page(client: FlaskClient) -> None:
     assert response.status_code == 200
     html = response.get_data(as_text=True)
     assert "ProjectPulse" in html
-    assert "WAL" in html
-    assert "Estimasi Proyek" in html
-    assert "Chatbot PM-Bot" in html
+    assert "Hitung estimasi" in html
+    assert "Tanya PM-Bot" in html
 
 
 def test_security_headers(client: FlaskClient) -> None:
@@ -50,7 +49,7 @@ def test_dashboard_and_api_endpoints(client: FlaskClient) -> None:
     html = resp_dash.get_data(as_text=True)
     assert "Dashboard Analitik" in html
     assert "Model A" in html
-    assert "Milestone" in html
+    assert "Kartu Kesehatan Repositori" in html
 
     # Endpoint REST API Model A
     resp_a = client.get("/api/dashboard/regression-a")

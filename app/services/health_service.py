@@ -57,6 +57,30 @@ def get_all_repos_health(db_path: str | Path | None = None) -> list[dict[str, An
     return results
 
 
+def list_summaries(db_path: str | Path | None = None) -> list[dict[str, Any]]:
+    """Mengembalikan ringkasan status kesehatan seluruh repositori pantau aktif untuk beranda."""
+    raw_list = get_all_repos_health(db_path=db_path)
+    status_labels = {
+        "hijau": "Sehat",
+        "kuning": "Waspada",
+        "merah": "Perlu perhatian",
+        "abu-abu": "Data belum cukup",
+    }
+    summaries: list[dict[str, Any]] = []
+    for item in raw_list:
+        mood = item.get("mood") or {}
+        st = item.get("overall_status", "abu-abu")
+        summaries.append({
+            "full_name": item.get("repo", ""),
+            "status": st,
+            "status_label": status_labels.get(st, "Data belum cukup"),
+            "reason": item.get("overall_reason", ""),
+            "sentiment_index_30d": mood.get("sentiment_index_30d"),
+            "comments_count_30d": mood.get("comments_count_30d", 0),
+        })
+    return summaries
+
+
 def get_repo_health_detail(
     repo_name: str,
     db_path: str | Path | None = None,

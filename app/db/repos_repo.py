@@ -58,14 +58,38 @@ def set_active(conn: sqlite3.Connection, repo_id: int, active: int) -> None:
     conn.execute(sql, (active, repo_id))
 
 
+def count_repo_related_data(conn: sqlite3.Connection, repo_id: int) -> dict[str, int]:
+    """Menghitung jumlah baris data terkait repositori sebelum penghapusan."""
+    queries = {
+        "comments": "SELECT COUNT(*) FROM comments WHERE repo_id = ?",
+        "daily_stats": "SELECT COUNT(*) FROM daily_stats WHERE repo_id = ?",
+        "alerts": "SELECT COUNT(*) FROM alerts WHERE repo_id = ?",
+        "snapshots": "SELECT COUNT(*) FROM repo_snapshots WHERE repo_id = ?",
+        "watchlist": "SELECT COUNT(*) FROM watchlist WHERE repo_id = ?",
+    }
+    return {key: int(conn.execute(sql, (repo_id,)).fetchone()[0]) for key, sql in queries.items()}
+
+
+def delete_repo_cascade(conn: sqlite3.Connection, repo_id: int) -> int:
+    """Menghapus repositori beserta seluruh data turunannya melalui ON DELETE CASCADE."""
+    cursor = conn.execute("DELETE FROM repos WHERE id = ?", (repo_id,))
+    return int(cursor.rowcount)
+
+
 def ensure_monitor_repos_loaded(conn: sqlite3.Connection, json_path: Any = None) -> list[dict[str, Any]]:
-    """Memastikan repositori pantau awal dari monitor_repos.json tercatat di tabel repos."""
+    """Memastikan repositori pantau awal dari monitor_repos.json hanya dimuat sekali."""
     import json
+    import logging
     from pathlib import Path
     from app import config
+    from app.db import alerts_repo
+
+    if alerts_repo.get_alert_setting(conn, "monitor_seeded") == "1":
+        return list_repos(conn, kind="monitor", active_only=True)
 
     target = Path(json_path) if json_path else (config.BASE_DIR / "data" / "monitor_repos.json")
     if not target.exists():
+        alerts_repo.set_alert_setting(conn, "monitor_seeded", "1")
         return list_repos(conn, kind="monitor", active_only=True)
 
     try:
@@ -75,7 +99,7 @@ def ensure_monitor_repos_loaded(conn: sqlite3.Connection, json_path: Any = None)
             fn = r.get("full_name", "").strip()
             if fn and not get_by_full_name(conn, fn):
                 add_repo(conn, fn, kind="monitor", active=1)
+        alerts_repo.set_alert_setting(conn, "monitor_seeded", "1")
     except (json.JSONDecodeError, OSError, KeyError) as err:
-        import logging
         logging.getLogger(__name__).warning("Gagal memuat repositori pantau awal: %s", err)
     return list_repos(conn, kind="monitor", active_only=True)

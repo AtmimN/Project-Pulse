@@ -5,7 +5,7 @@ import logging
 from flask import current_app, flash, redirect, render_template, request, url_for
 
 from app.db import connection, repos_repo, subscribers_repo
-from app.services import admin_monitoring_service, admin_service
+from app.services import admin_monitoring_service, admin_service, repo_admin_service
 from app.web.admin_routes import admin_bp
 
 logger = logging.getLogger(__name__)
@@ -42,6 +42,37 @@ def toggle_repo():
         repos_repo.set_active(conn, rid, act)
     flash("Status repositori berhasil diperbarui.", "success")
     return redirect(url_for("admin.repos"))
+
+
+@admin_bp.route("/repositori/<int:repo_id>/hapus", methods=["GET", "POST"])
+def delete_repo_confirm(repo_id: int):
+    """Halaman konfirmasi dan eksekusi penghapusan permanen repositori pantau nonaktif."""
+    db_target = current_app.config.get("DATABASE_PATH")
+    if request.method == "POST":
+        confirm_name = request.form.get("confirm_name", "")
+        try:
+            res = repo_admin_service.delete_monitor_repo(repo_id, confirm_name, db_target)
+            c = res["counts"]
+            flash(
+                f"Repositori {res['full_name']} dihapus beserta {c['comments']} komentar "
+                f"dan {c['daily_stats']} hari ringkasan.",
+                "success",
+            )
+            return redirect(url_for("admin.repos"))
+        except repo_admin_service.RepoDeleteError as err:
+            try:
+                preview = repo_admin_service.get_repo_delete_preview(repo_id, db_target)
+            except repo_admin_service.RepoDeleteError:
+                return render_template("admin/repositori_hapus.html", repo=None, counts=None, error=str(err)), err.status_code
+            return render_template(
+                "admin/repositori_hapus.html", repo=preview["repo"], counts=preview["counts"], error=str(err)
+            ), err.status_code
+
+    try:
+        preview = repo_admin_service.get_repo_delete_preview(repo_id, db_target)
+        return render_template("admin/repositori_hapus.html", repo=preview["repo"], counts=preview["counts"], error=None)
+    except repo_admin_service.RepoDeleteError as err:
+        return render_template("admin/repositori_hapus.html", repo=None, counts=None, error=str(err)), err.status_code
 
 
 @admin_bp.route("/pemantauan", methods=["GET"])

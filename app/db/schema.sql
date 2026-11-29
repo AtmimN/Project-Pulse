@@ -184,6 +184,14 @@ CREATE TABLE IF NOT EXISTS job_runs (
     detail       TEXT
 );
 
+CREATE TABLE IF NOT EXISTS admin_audit (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    action     TEXT    NOT NULL,
+    target     TEXT    NOT NULL,
+    detail     TEXT    NOT NULL DEFAULT '{}',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Kata kunci awal bawaan (crash, login, error, broken, regression)
 INSERT OR IGNORE INTO keywords (word) VALUES
     ('crash'),
