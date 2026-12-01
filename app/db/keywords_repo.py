@@ -18,7 +18,7 @@ def add_keyword(conn: sqlite3.Connection, word: str) -> int:
     cleaned = word.strip().lower()
     sql = "INSERT OR IGNORE INTO keywords (word) VALUES (?)"
     cursor = conn.execute(sql, (cleaned,))
-    if cursor.lastrowid:
+    if cursor.rowcount > 0 and cursor.lastrowid:
         return int(cursor.lastrowid)
     row = conn.execute("SELECT id FROM keywords WHERE word = ?", (cleaned,)).fetchone()
     return int(row[0]) if row else 0

@@ -32,7 +32,7 @@ def add_alert(
             dedupe_key,
         ),
     )
-    return int(cursor.lastrowid) if cursor.lastrowid else None
+    return int(cursor.lastrowid) if cursor.rowcount > 0 and cursor.lastrowid else None
 
 
 def list_recent_alerts(conn: sqlite3.Connection, limit: int = 10) -> list[dict[str, Any]]:

@@ -7,6 +7,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from app import config
+from app.bot.notifier import TelegramNotifier
 from app.db import connection, job_runs_repo
 from app.services.alert_service import (
     deliver_pending_alerts,
@@ -68,6 +69,18 @@ def _execute_cycle_steps(
         return 0, 0, "gagal", detail
 
 
+def _resolve_notifier(notifier: Any, db_path: str | Path | None) -> Any:
+    """Menggunakan notifier yang diberikan atau TelegramNotifier default bila token tersedia."""
+    if notifier is False:
+        return None
+    if notifier is not None:
+        return notifier
+    token = config.TELEGRAM_BOT_TOKEN.strip()
+    if token:
+        return TelegramNotifier(token=token, db_path=db_path)
+    return None
+
+
 def run_cycle(
     trigger: str = "terjadwal",
     now: datetime | None = None,
@@ -75,16 +88,17 @@ def run_cycle(
     notifier: Any = None,
     github_client: Any = None,
 ) -> dict[str, Any]:
-    """Menjalankan satu siklus penuh: snapshot, scrape, alert, delivery, dan digest."""
+    """Menjalankan satu siklus penuh: scrape, alert, delivery, dan digest."""
     ref_now = now or datetime.now(APP_TZ)
     today_str = ref_now.strftime("%Y-%m-%d")
+    active_notifier = _resolve_notifier(notifier, db_path)
 
     with connection.transaction(db_path) as conn:
         if job_runs_repo.get_active_fresh_run(conn, "scrape_cycle"):
             raise RuntimeError("Eksekusi siklus scrape_cycle sedang berjalan.")
         job_id = job_runs_repo.start_job(conn, "scrape_cycle", trigger, started_at=ref_now)
 
-    tot_c, tot_r, status, detail = _execute_cycle_steps(trigger, today_str, db_path, notifier, github_client)
+    tot_c, tot_r, status, detail = _execute_cycle_steps(trigger, today_str, db_path, active_notifier, github_client)
 
     with connection.transaction(db_path) as conn:
         job_runs_repo.finish_job(conn, job_id, status, tot_c, tot_r, detail, finished_at=datetime.now(APP_TZ))

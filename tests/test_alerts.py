@@ -207,3 +207,55 @@ def test_backtest_alerts_no_side_effects(test_db: Path, tmp_path: Path) -> None:
     with connection.transaction(test_db) as conn:
         count = conn.execute("SELECT COUNT(*) as c FROM alerts").fetchone()["c"]
         assert count == 0
+
+
+def test_custom_admin_alert_settings_override_defaults(test_db: Path) -> None:
+    """Memastikan pengaturan ambang per key dari Admin menimpa DEFAULT_TIERS tanpa menghilangkan default lain."""
+    from app.services import admin_monitoring_service
+
+    with connection.transaction(test_db) as conn:
+        rid = repos_repo.add_repo(conn, "owner/repo-custom-tier", kind="monitor")
+        conn.execute(
+            "INSERT INTO keyword_daily (repo_id, keyword, stat_date, n_hits) VALUES (?, 'error', '2026-05-10', 1)",
+            (rid,),
+        )
+
+    # Default lemah untuk kata_kunci adalah 2, sehingga 1 hit belum memicu alert
+    assert evaluate_and_save_alerts(alert_date="2026-05-10", db_path=test_db) == []
+
+    # Ubah kata_kunci_lemah menjadi 1 serta sentimen_turun_lemah (memastikan min_comments tetap aman)
+    admin_monitoring_service.update_alert_setting_val("kata_kunci_lemah", 1.0, test_db)
+    admin_monitoring_service.update_alert_setting_val("sentimen_turun_lemah", 0.05, test_db)
+
+    res = evaluate_and_save_alerts(alert_date="2026-05-10", db_path=test_db)
+    assert len(res) == 1
+    assert res[0]["alert_type"] == "kata_kunci"
+    assert res[0]["strength"] == "lemah"
+    assert res[0]["detail"]["hits"] == 1
+
+
+def test_evaluate_alerts_with_new_and_duplicate_alerts_and_subscriber(test_db: Path) -> None:
+    """Memastikan kombinasi alert baru + alert duplikat + antrean delivery tidak memicu FK error."""
+    with connection.transaction(test_db) as conn:
+        rid = repos_repo.add_repo(conn, "owner/repo-mix", kind="monitor")
+        subscribers_repo.add_or_update_subscriber(conn, 901, sensitivity="tinggi")
+        conn.execute("INSERT INTO watchlist (chat_id, repo_id) VALUES ('901', ?)", (rid,))
+        conn.execute(
+            "INSERT INTO keyword_daily (repo_id, keyword, stat_date, n_hits) VALUES (?, 'broken', '2026-05-10', 3)",
+            (rid,),
+        )
+
+    # Siklus 1: alert 'broken' masuk dan diantrekan ke alert_deliveries
+    res1 = evaluate_and_save_alerts(alert_date="2026-05-10", db_path=test_db)
+    assert len(res1) == 1
+
+    # Tambah keyword baru 'betul' (abjad sebelum 'broken') sehingga di siklus 2 'betul' baru & 'broken' duplikat
+    with connection.transaction(test_db) as conn:
+        conn.execute(
+            "INSERT INTO keyword_daily (repo_id, keyword, stat_date, n_hits) VALUES (?, 'betul', '2026-05-10', 5)",
+            (rid,),
+        )
+
+    res2 = evaluate_and_save_alerts(alert_date="2026-05-10", db_path=test_db)
+    assert len(res2) == 1
+    assert res2[0]["detail"]["keyword"] == "betul"

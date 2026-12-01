@@ -21,7 +21,7 @@ def add_release(
         "VALUES (?, ?, ?, ?, ?, ?)"
     )
     cursor = conn.execute(sql, (repo_id, release_id, tag, name, published_at, prerelease))
-    return int(cursor.lastrowid)
+    return int(cursor.lastrowid) if cursor.rowcount > 0 and cursor.lastrowid else 0
 
 
 def get_latest_release(conn: sqlite3.Connection, repo_id: int) -> dict[str, Any] | None:

@@ -1,29 +1,6 @@
 comment_id,text,label
-594,"closing because of no response. like i said above, <kbd>d</kbd> after export (with ""Trash original source file"" checked) does this",
-78,"Fixed in 2.3.0 (dcf8a6d7): a card created while a filter is active now gets the filtered members and labels, so it stays visible.",
-745,"I put together a working version of the visual crop control discussed after #2846, and some sample files for the container crop described in the opening post.
-
-**Visual crop for H.264 and HEVC.** The patch adds “Select crop on frame” to the existing track Crop tab. Drag over the part you want to keep, optionally lock the source aspect ratio, then apply and export. You can still fine-tune the four margins in pixels. The preview accounts for padding already hidden by the codec. For example, cropping just the sides of a 320 × 180 picture stored in a 320 × 192 H.264 frame should keep the bottom 12 lines hidden.
-
-I tested the normal workflow, including reopening the track settings and exporting. On the attached Big Buck Bunny clip, locking the 16:9 ratio gave a 256 × 144 export. All 72 decoded frames matched the selected source pixels, and all 142 AAC packets matched by SHA-256. The patch reuses the existing export path and bundled FFmpeg tools.
-
-**AV1 in MKV and WebM.** I tested an off-center 192 × 108 rectangle at (80, 48) in a 320 × 180 source. Given `AV_PKT_DATA_FRAME_CROPPING`, FFmpeg 9.0.2’s Matroska muxer writes the four `PixelCrop*` values. Its MP4 muxer writes a `clap` box from the same data. This part is a separate libavformat example. To connect it to the app, the remaining question is how to pass a newly selected rectangle to the bundled FFmpeg command line during stream copy.
-
-| Container and streams | mpv 0.42 on macOS | Local HTML video in Electron 45 / Chromium 156 on macOS |
-| --- | --- | --- |
-| MKV, AV1 + Opus | Displays the requested crop | Displays the full frame |
-| WebM, AV1 + Opus | Displays the requested crop | Displays the full frame |
-| MP4, H.264 + AAC, clean aperture | Displays the full frame | Displays the full frame |
-
-Apple Core Media read the correct MP4 aperture, including its offset. For all three pairs, every encoded video and audio packet matched its source by SHA-256. PTS, DTS and packet durations also matched.
-
-The ZIP includes the application patch, three before/after pairs, source code and a verification script. The clips are three seconds from *Big Buck Bunny*, © 2008 Blender Foundation / www.bigbuckbunny.org, excerpted and cropped under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
-
-Would you be interested in reviewing the visual control on its own first, with AV1/container export tracked separately here?
-
-[losslesscut-visual-crop-and-samples.zip](https://github.com/user-attachments/files/35111259/losslesscut-visual-crop-and-samples.zip)
-
-<img width=""1138"" height=""1178"" alt=""losslesscut-visual-crop"" src=""https://github.com/user-attachments/assets/6db46fd6-e5a9-467d-bdff-aeef17971f61"" />",
-65,"HI.
-PLANKA Community does not have SSO support anymore ",
-706,"oh, works now",
+833,"Closing as stale. We couldn't reproduce this with the shared sample, and FLOSS has since moved to Python 3 with emulation capped by instruction limits. Zombie processes after SIGKILL come from the parent process not reaping its child, which FLOSS can't control. Please open a new issue if this happens with the current release and a sample we can reproduce with.",
+684,arm64 appx is now submitted to the store together with x64 for 3.70.1. will close once it’s live and the store lists arm64,
+681,"in cut+merge mode `SEG_LABEL` is a list of all the segments’ labels, so you can filter out the empty ones: `${SEG_LABEL.filter(label => label).join(',')}` (see https://github.com/mifi/lossless-cut/blob/master/docs/file-name-template.md)",
+552,"closing since i couldn't reproduce it and there's been no reply. if looping still doesn't work for you in the latest version, feel free to comment with steps and i'll reopen",
+904,"Exact set equality here means one extra section voids these 2 points. A real-world Zig binary with `.rsrc` (icons, version info) matches neither bundle and loses the score. Consider subset matching (the binary sections include the bundle) instead of requiring an exact match.",

@@ -145,3 +145,41 @@ def test_scheduler_once_execution(monkeypatch, test_db: Path) -> None:
     monkeypatch.setattr("app.scheduler.__main__.run_cycle", mock_run_cycle)
     run_scheduler_main(["--once"])
     assert called == ["manual"]
+
+
+def test_run_cycle_uses_default_telegram_notifier_when_token_set(monkeypatch, test_db: Path) -> None:
+    """Memastikan run_cycle otomatis memakai TelegramNotifier ketika TELEGRAM_BOT_TOKEN tersedia."""
+    from app import config
+
+    with connection.transaction(test_db) as conn:
+        rid = repos_repo.add_repo(conn, "owner/repo-notif", kind="monitor")
+        subscribers_repo.add_or_update_subscriber(conn, 777001, sensitivity="tinggi")
+        conn.execute("INSERT INTO watchlist (chat_id, repo_id) VALUES ('777001', ?)", (rid,))
+        conn.execute(
+            "INSERT INTO keyword_daily (repo_id, keyword, stat_date, n_hits) VALUES (?, 'crash', ?, 2)",
+            (rid, datetime.now(ZoneInfo("Asia/Jakarta")).strftime("%Y-%m-%d")),
+        )
+
+    sent_messages: list[tuple[int | str, str]] = []
+
+    class DummyNotifier:
+        def __init__(self, token: str | None = None, db_path: Path | str | None = None) -> None:
+            self.token = token
+            self.db_path = db_path
+
+        def send_message(self, chat_id: int | str, text: str) -> bool:
+            sent_messages.append((chat_id, text))
+            return True
+
+    monkeypatch.setattr(config, "TELEGRAM_BOT_TOKEN", "dummy-bot-token")
+    monkeypatch.setattr("app.services.cycle_service.TelegramNotifier", DummyNotifier)
+    monkeypatch.setattr(
+        "app.services.cycle_service.scrape_all_monitor_repos",
+        lambda **kwargs: {"status": "berhasil", "new_comments": 0, "new_releases": 0, "results": []},
+    )
+
+    res = run_cycle(trigger="manual", db_path=test_db)
+    assert res["status"] == "berhasil"
+    assert res["detail"]["alerts_generated"] == 1
+    assert res["detail"]["delivery"]["delivered"] == 1
+    assert any("kata_kunci" in msg for _, msg in sent_messages)

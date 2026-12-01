@@ -11,6 +11,7 @@ from zoneinfo import ZoneInfo
 
 from app import config
 from app.alerts.engine import evaluate_all_rules
+from app.alerts.tiers import DEFAULT_TIERS
 from app.db import alerts_repo, connection, repos_repo
 
 BACKTEST_CSV_PATH: Path = config.BASE_DIR / "models" / "alert_backtest.csv"
@@ -21,14 +22,34 @@ except Exception:
 
 
 def _get_active_tiers(conn: Any) -> dict[str, Any]:
-    """Mengambil konfigurasi ambang batas alert kustom jika tersedia di database."""
+    """Mengambil konfigurasi ambang batas alert (DEFAULT_TIERS ditimpa nilai di alert_settings)."""
+    tiers: dict[str, dict[str, Any]] = {k: dict(v) for k, v in DEFAULT_TIERS.items()}
+
     raw = alerts_repo.get_alert_setting(conn, "alert_tiers")
-    if not raw:
-        return {}
-    try:
-        return json.loads(raw)
-    except (json.JSONDecodeError, TypeError):
-        return {}
+    if raw:
+        try:
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict):
+                for alert_type, overrides in parsed.items():
+                    if alert_type in tiers and isinstance(overrides, dict):
+                        tiers[alert_type].update(overrides)
+        except (json.JSONDecodeError, TypeError):
+            pass
+
+    for alert_type, defaults in DEFAULT_TIERS.items():
+        for tier in ("lemah", "sedang", "kuat"):
+            if tier not in defaults:
+                continue
+            stored = alerts_repo.get_alert_setting(conn, f"{alert_type}_{tier}")
+            if stored is None or stored == "":
+                continue
+            try:
+                num = float(stored)
+                tiers[alert_type][tier] = int(num) if alert_type == "kata_kunci" else num
+            except (ValueError, TypeError):
+                continue
+
+    return tiers
 
 
 def _save_and_queue_alert(
