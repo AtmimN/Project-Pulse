@@ -14,6 +14,7 @@ from app.sentiment.analyzer import VaderSentimentAnalyzer
 from app.sentiment.classifier import (
     SENTIMENT_MODEL_PATH,
     SklearnSentimentClassifier,
+    train_and_evaluate_classifier,
 )
 
 LABELS_CSV_PATH: Path = config.BASE_DIR / "data" / "labels" / "sentiment_labels.csv"
@@ -72,11 +73,20 @@ def validate_sentiment(
     vader = VaderSentimentAnalyzer()
     y_pred_vader = [vader.analyze(t)[1] for t in texts]
 
+    train_res = train_and_evaluate_classifier(df_valid, min_samples=150)
+    if train_res.get("trained"):
+        classifier_eval = train_res["classifier_metrics"]
+        active_method = train_res["method_info"]["method"]
+    else:
+        classifier_eval = _eval_classifier_if_available(texts, y_true)
+        active_method = "vader"
+
     result: dict[str, Any] = {
         "validated": True,
         "n_samples": len(df_valid),
+        "active_method": active_method,
         "vader": _evaluate_model_performance(y_true, y_pred_vader),
-        "classifier": _eval_classifier_if_available(texts, y_true),
+        "classifier": classifier_eval,
         "validated_at": datetime.now().isoformat(),
     }
 

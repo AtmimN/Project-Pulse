@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import f1_score
+from sklearn.metrics import accuracy_score, confusion_matrix, f1_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
@@ -47,21 +47,35 @@ class SklearnSentimentClassifier:
         return round(score, 4), pred_label
 
 
+def _eval_holdout_metrics(y_true: list[str], y_pred: list[str]) -> dict[str, Any]:
+    """Menghitung metrik akurasi, macro-F1, dan matriks konfusi pada data uji hold-out."""
+    labels_order = ["positif", "netral", "negatif"]
+    return {
+        "accuracy": round(float(accuracy_score(y_true, y_pred)), 4),
+        "macro_f1": round(float(f1_score(y_true, y_pred, average="macro", zero_division=0)), 4),
+        "confusion_matrix": confusion_matrix(y_true, y_pred, labels=labels_order).tolist(),
+        "labels_order": labels_order,
+        "n_eval": len(y_true),
+        "eval_split": "holdout_20",
+    }
+
+
 def _fit_and_eval_models(
     X_tr: list[str], y_tr: list[str], X_te: list[str], y_te: list[str]
-) -> tuple[Pipeline, float, float]:
-    """Melatih pipeline TF-IDF + LogisticRegression dan membandingkan Macro F1 dengan VADER."""
+) -> tuple[Pipeline, dict[str, Any], dict[str, Any]]:
+    """Melatih pipeline TF-IDF + LogisticRegression dan membandingkan metrik hold-out dengan VADER."""
     pipe = Pipeline([
         ("tfidf", TfidfVectorizer(ngram_range=(1, 2), min_df=2, preprocessor=clean_text)),
         ("clf", LogisticRegression(class_weight="balanced", random_state=42, max_iter=1000)),
     ])
     pipe.fit(X_tr, y_tr)
-    f1_clf = float(f1_score(y_te, pipe.predict(X_te), average="macro", zero_division=0))
+    y_pred_clf = [str(p) for p in pipe.predict(X_te)]
+    clf_metrics = _eval_holdout_metrics(y_te, y_pred_clf)
 
     vader = VaderSentimentAnalyzer()
     y_pred_vader = [vader.analyze(t)[1] for t in X_te]
-    f1_vader = float(f1_score(y_te, y_pred_vader, average="macro", zero_division=0))
-    return pipe, f1_clf, f1_vader
+    vader_metrics = _eval_holdout_metrics(y_te, y_pred_vader)
+    return pipe, clf_metrics, vader_metrics
 
 
 def train_and_evaluate_classifier(
@@ -80,8 +94,10 @@ def train_and_evaluate_classifier(
     X_tr, X_te, y_tr, y_te = train_test_split(
         X, y, test_size=0.2, random_state=42, stratify=y
     )
-    pipe, f1_clf, f1_vader = _fit_and_eval_models(X_tr, y_tr, X_te, y_te)
+    pipe, clf_metrics, vader_metrics = _fit_and_eval_models(X_tr, y_tr, X_te, y_te)
 
+    f1_clf = clf_metrics["macro_f1"]
+    f1_vader = vader_metrics["macro_f1"]
     delta_f1 = f1_clf - f1_vader
     use_classifier = delta_f1 >= config.CLASSIFIER_F1_THRESHOLD
     chosen_method = "classifier" if use_classifier else "vader"
@@ -102,7 +118,12 @@ def train_and_evaluate_classifier(
     with open(SENTIMENT_METHOD_PATH, "w", encoding="utf-8") as f:
         json.dump(method_info, f, indent=2)
 
-    return {"trained": True, "method_info": method_info}
+    return {
+        "trained": True,
+        "method_info": method_info,
+        "classifier_metrics": clf_metrics,
+        "vader_holdout_metrics": vader_metrics,
+    }
 
 
 def get_active_sentiment_analyzer() -> Any:

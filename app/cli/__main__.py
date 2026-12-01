@@ -85,7 +85,10 @@ def cmd_validate_sentiment(args: argparse.Namespace) -> None:
     print(f"Hasil VADER ({res['n_samples']} sampel): Akurasi = {v['accuracy']}, Macro-F1 = {v['macro_f1']}")
     if res.get("classifier"):
         c = res["classifier"]
-        print(f"Hasil Classifier: Akurasi = {c['accuracy']}, Macro-F1 = {c['macro_f1']}")
+        eval_info = f" ({c['n_eval']} hold-out)" if "n_eval" in c else ""
+        print(f"Hasil Classifier{eval_info}: Akurasi = {c['accuracy']}, Macro-F1 = {c['macro_f1']}")
+    if res.get("active_method"):
+        print(f"Metode sentimen aktif: {res['active_method']}")
 
 
 def cmd_rescore(args: argparse.Namespace) -> None:

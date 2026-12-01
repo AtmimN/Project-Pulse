@@ -1,112 +1,19 @@
 "comment_id","text","label"
-"94","I have this issue too, even though I'm on version 1.26.3. Why is that?","netral"
-"118","@timolins thanks for the fix!","positif"
-"10","PLANKA uses MAJOR.MINOR.PATCH as a version format. We do not follow the SemVer spec and never have. Features being added and features being removed are both a minor bump here. PLANKA Pro is going from 2.4.4 to 2.5.0 with 150 additions, for the same reason. Nothing about 2.2.0 is a departure from how we have always versioned.
+"527","closing because of no response. will reopen if you can answer the questions above","negatif"
+"719","I don't quite sure what you're talking about. Because it defaults to exporting all the segments you marked at once.
 
-On upgrade documentation: the v2 guide exists because v1 to v2 required manual steps. 2.1 to 2.2 does not. Migrations run on boot, and the two things that do require action are in the release notes under ""Breaking changes — read before updating"": create a local admin user before updating if your only admin is SSO-based, and set passwords for the affected users afterwards to reactivate them. Node 24 for source installations is listed there too.
-
-https://github.com/plankanban/planka/releases/tag/v2.2.0
-
-The OIDC removal and the license behind it were discussed in #1754. That discussion is closed.","netral"
-"16","thanks for your detailed explanation , and for reviewing my codes.
-
-yes that makes sense
-especially considering the long-term support and expectations that would come with having backups, as part of the official chart
-
-i will keep the fork public as a community example, and i would be happy if it can be linked from the documentation as an unsupported backup solution
-
-thanks again for your feedback
-i really appreciate it","positif"
-"23","its sad x(","negatif"
-"111","## Before / after
-
-Same instance, same data, 1440×900. ""Before"" is `master` (`2cf42382`), ""after"" is this branch.
-
-### Home
-
-| Before | After |
-| --- | --- |
-| ![Home before](https://raw.githubusercontent.com/jakaria-istauk/planka/pr-1824-screenshots/before-home.png) | ![Home after](https://raw.githubusercontent.com/jakaria-istauk/planka/pr-1824-screenshots/after-home.png) |
-
-### Board
-
-| Before | After |
-| --- | --- |
-| ![Board before](https://raw.githubusercontent.com/jakaria-istauk/planka/pr-1824-screenshots/before-board.png) | ![Board after](https://raw.githubusercontent.com/jakaria-istauk/planka/pr-1824-screenshots/after-board.png) |
-
-### Card modal
-
-| Before | After |
-| --- | --- |
-| ![Card modal before](https://raw.githubusercontent.com/jakaria-istauk/planka/pr-1824-screenshots/before-card.png) | ![Card modal after](https://raw.githubusercontent.com/jakaria-istauk/planka/pr-1824-screenshots/after-card.png) |
-
-### New in this PR
-
-| Board switcher in the breadcrumb | Dark theme |
-| --- | --- |
-| ![Board switcher](https://raw.githubusercontent.com/jakaria-istauk/planka/pr-1824-screenshots/after-board-switcher.png) | ![Dark theme](https://raw.githubusercontent.com/jakaria-istauk/planka/pr-1824-screenshots/after-board-dark.png) |
-
-While taking these I found the card task list and story card titles kept fixed dark text in the dark theme; that is fixed in `dd696fa6`.
-","netral"
-"59","Unfortunately, it seems like a dark theme is currently only available using Planka Pro.","negatif"
-"8","Probably staying logged in is now a PRO feature only.","negatif"
-"69","@dependabot rebase","netral"
+It is best to describe your processes in more detail or provide screen recordings of your workflow.","netral"
+"492","<!-- Failed to upload ""New Recording 100.mp3"" -->","netral"
 "78","Fixed in 2.3.0 (dcf8a6d7): a card created while a filter is active now gets the filtered members and labels, so it stays visible.","netral"
-"114","I might try https://github.com/pallets-eco/flask-security as a potential replacement.","netral"
-"64","Thanks for the detailed report.
+"41","We are not taking this one.
 
-I could not reproduce this with the stock `ghcr.io/plankanban/planka:2.2.1` image.
+A board carries lists, cards, labels, memberships and custom field groups,
+all scoped to the project it lives in, so moving one means rewriting or
+re-resolving every one of those. That is a lot of surface for something we do
+not see people needing: a board that belongs in a different project is
+usually a board that should be recreated there.
 
-I tried a fresh Postgres 16, an upgrade from 2.1.0 on the same database, behind an nginx proxy with `TRUST_PROXY=1`, and with various `SECRET_KEY` and `TOKEN_EXPIRES_IN` values.
-
-Login followed by `GET /api/users/me` worked every time.
-
-One behaviour to rule out: a session created with `withHttpOnlyToken=true` is only accepted when the `httpOnlyToken` cookie is sent along with the Bearer header. The cookie gets the `Secure` flag if `BASE_URL` is `https://...`, and its `Path` is the sub-path of `BASE_URL` if it has one. If the page is opened over plain http, or without a proxy that strips the sub-path, the browser discards or never sends the cookie and every request returns 401.
-
- Could you share:
- 1. The output of `docker inspect --format '{{.Image}} {{index .RepoDigests 0}}' <container>` and `docker exec <container> node -v`. The stock 2.2.1 image reports Node v24.19.0, not 22.22.1.
- 2. The exact `BASE_URL` and the URL you open in the browser, including the scheme.
- 3. Whether `GET /api/users/me` returns 401 when you log in with `withHttpOnlyToken` unset (or false) and send only the Bearer header.
- 4. The Set-Cookie header from the login response (value redacted) and the Cookie header of the failing request.
- 5. Whether anything sits between the client and Planka (proxy, CDN, WAF) that could strip or rewrite cookies or the Authorization header.
-","netral"
-"42","Pro already has filter storage and we are bringing that version across rather
-than keeping two.
-
-The difference is that nothing is applied without a click. Clearing a filter
-leaves a snapshot behind that the next click restores, and filters can be
-saved by name. Restoring automatically on open is the part we would not take:
-two windows on the same board then fight over one stored filter, which is the
-same reason the remembered board view lives in sessionStorage rather than
-localStorage.
-
-Closing this one. Thanks for the work.","positif"
-"76","I see this has now been fixed on `master` in `ad532605` and #1779 has been closed. I'm closing this PR as superseded. Thanks!","positif"
-"60","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1803) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=1803) before we can accept your contribution.<br/><hr/>**Lefteris Gillmaz** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=1803) it.</sub>","netral"
-"109","This would be a great feature. Having to recreate whole boards that include workflows from years, just to move them from one project to another, is not very convenient. ","positif"
-"83","Added in 2.3.0: `@mentions` work in comments and now in card descriptions (f23ce6e0, 2413ddd1).","netral"
-"22","Why is it considered ""not planned"" now? What changed?","negatif"
-"65","HI.
-PLANKA Community does not have SSO support anymore ","netral"
-"38","This one is not reviewable in its current state. The diff is 1083 files for
-330 added and 3 removed lines, so almost all of it is files with no content
-change, most likely from a rebase or a permissions change rather than from
-anything you wrote.
-
-Could you rebase it on current master and force push? Then the actual change
-becomes visible and we can look at it properly.","netral"
-"12","Thanks for letting me know, I found the setting now. Hadn't noticed it before when looking.","positif"
-"86","Added in 2.3.0 (67cd4534): the chart exposes `initialDelaySeconds`, `periodSeconds`, `failureThreshold` etc. for both probes.","netral"
-"48","Pro already has this and we are bringing that version across rather than
-keeping two. It is a board level switch that puts the count on the add card
-button of every list.
-
-One difference worth naming, because it is not a detail: it counts every card
-in the list the member is allowed to see, not the ones the current filter
-leaves visible. A count that moves when you filter answers a different
-question from a count that tells you how full a list is.
-
-Closing this one. Thanks for the work.","positif"
+Closing this. Thanks for the work.","negatif"
 "108","Opened as separate, rebased PRs against current `master`:
 
 - #1819 — delete children before parents, repair existing orphans, then foreign keys for every census edge
@@ -118,536 +25,211 @@ Each was tested locally against PostgreSQL 18 with the repo's own lint and test 
 
 Not in this batch: the webhook feature set (`cardMoved`, custom fields on card events, templated URLs, per-board opt-in, never returning a webhook access token). Upstream has since added webhook `scope` columns, so that needs a design reconciliation — I would rather agree the shape with you than port a conflicting design. Happy to follow up once you have had a look.
 
-The CLA assistant is flagging all four; I will sign it.","netral"
-"53","We are not taking this one, and it is not about the implementation.
+The CLA assistant is flagging all four; I will sign it.","positif"
+"551","closing since there's been no reply. thanks for the kind words btw! if it's still happening, feel free to comment with a file report from the help menu (or a sample file) and i'll reopen","positif"
+"486","> Update: I have no coding knowledge but I vibecoded it using Claude. I can send if anyone wants. I'm just using it for personal use as it's slightly more convenient than using the original file.
 
-Import and export has to work across Community and Pro, including a project
-exported from one and imported into the other, which means it has to know
-about everything Pro adds to a project that Community does not have. That is
-not something a Community PR can carry, so we are building it ourselves.
+i'd love to have that","positif"
+"44","Community ships the light version of a feature and Pro the built-out one.
+Labels here, label groups and weighting in Pro. Custom fields here, field
+types and more in Pro. Public boards are on the Pro side and shipped in 2.5.0.
 
-Closing this. Thanks for the work, and for showing the shape of it.","positif"
-"107","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1823) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you all sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=1823) before we can accept your contribution.<br/>**0** out of **2** committers have signed the CLA.<br/><br/>:x: nirajrajput-ops<br/>:x: Novus Bot<br/><hr/>**Novus Bot** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=1823) it.</sub>","positif"
+The two also share an upgrade path, so the schema has to match. A column that
+exists here and not in Pro stops that upgrade rather than being carried along.
+
+Closing this one. Thanks for the work.","netral"
+"560","""Slow: Low quality encode"" in convert to supported format gives you a low res preview file, and 3.69.0 added a `-hwaccel auto` setting which is also used for this conversion https://github.com/mifi/lossless-cut/releases/tag/v3.69.0","netral"
+"739","I am only now realizing that ""For problem only with a particular file or type, use this other form instead"" was probably referring to the file extension and not to which program the file was made in, like I initially assumed for whatever reason. 
+Is there a way I can move this to the correct section? If not I'm sorry, I genuinely just misinterpreted that somehow.","positif"
+"764","```suggestion
+import { appPath, isMasBuild, isStoreBuild, isWindows, isWindowsStoreBuild, testFailFsOperation, trashFile, unlinkWithRetry, isExecaError, getStdioString } from '../util';
+```","netral"
+"510","closing since it's a chromium bug, tracking in #2893. the ffmpeg-assisted playback workaround above should still work","netral"
+"81","Added in 2.3.0 (b581a97c): per-list card count, as a board setting.","netral"
+"760","I think this should be `process.stderr`, since that is used in the next line.","netral"
+"563","dialogs should be properly dark now, and there's a new Settings → Theme → System default option to follow the OS. that one is only in the nightly builds for now https://mifi.no/llc/nightly/","netral"
+"528","closing because of no response. will reopen if you can provide the requested info","netral"
+"647","closing since, like I showed above, this happens with plain ffmpeg too, so it needs to be fixed in ffmpeg","negatif"
+"575","closing since it's tracked in #1839. remuxing to mp4/mov first like i described above is the current workaround https://github.com/mifi/lossless-cut/blob/master/docs/troubleshooting.md#mpeg-ts--mts","netral"
+"725","thanks! i'm collecting keyboard action ideas in #254 so they can be voted on, i added this one there. closing this to keep the list in one place.","positif"
+"683","released 3.70.1 with fix","netral"
+"626","thanks a lot for this, and for finding the problem! I went with a simpler approach in #3130 (you're credited as co-author): inserting a variable and reset now go through the input with `execCommand('insertText')`, so the browser's native undo/redo just works, without our own history or extra buttons. that also avoids a race where undo shortly after reset left the saved template as the default. closing in favour of that one, really appreciate it 🙏","positif"
+"13","Answering this for anyone who finds this issue later.
+
+Guests in PLANKA Pro are accounts with a guest role. They authenticate exactly like any other user, OIDC included — there is no separate link-based guest access without an account.
+
+What a guest can do is a separate question from how they log in. A guest starts with no access at all. Once added to a board, they see either all cards or only the ones assigned to them, depending on the board configuration. They cannot edit cards, but they can comment where that is enabled. Attachments, task lists and custom fields can be hidden from guests, and guests do not see other board members unless guest visibility is enabled for that board, in which case they only see other guests. With the corresponding permission they can create cards in the Inbox; once a card is moved into a list, commenting is the only thing left to them.
+
+Turning an existing user into a guest is a role change, either in the admin panel or through the role mapping in your OIDC provider. The account, the OIDC identity, board access and all existing data and assignments stay as they are. Nobody has to be deleted and re-invited.
+
+Community to Pro runs on the same database. The upgrade guide is available in the Customer Center once you hold a license.
+
+And yes, your reading of the licensing is correct: one user license includes up to five guests.
+","positif"
+"27","Merged, thank you.
+
+Silently focusing a field and saying nothing was poor behaviour, and routing the client side validation through the same error mapping the server responses already use means there is only one place to look when the wording needs to change.
+","positif"
+"731","thanks! exporting all files in the batch list in one go is already planned in #89 (""mass export button""), and there are a couple of PRs for it (#3170, #3171), so closing this as a duplicate.","positif"
+"625","some findings from reviewing #3015: it reproduces with a file where all audio clusters are stored after the video clusters. with keyframe cut (`-ss` before `-i`) the audio from the start of the file leaks into the output, because after the seek the matroska demuxer only skips blocks until the first (video) keyframe. opening the same file twice as two inputs (video/subs from the first, audio from the second, each with its own `-ss`) gives correct output, but I'd rather find the root cause first.
+
+your file looks like it was itself exported by losslesscut (the name has the cut template twice). does the original file (before your first cut) also have this problem, or did it only appear after exporting from losslesscut? if it's the latter, that's the real bug","netral"
+"751","Have you tried using the ""Label segment"" feature (right click the segment) and the `SEG_LABEL` variable?
+
+<img width=""217"" height=""217"" alt=""image"" src=""https://github.com/user-attachments/assets/73a02099-238c-422f-ae0a-c6a3dc172a23"" />","netral"
+"606","in 3.69.0 you can shift the tracks of each file: in the tracks dialog click the edit button next to the file name and set ""Shift by seconds"". that should let you fix the offset without the command line.
+
+also, is it the spanish audio or the srt that goes out of sync? you mention both. could you share the ""File info"" (the i button next to the file name in the tracks dialog) of the movie and of the audio file? i'm mostly interested in start_time","netral"
+"720","Have you checked the keyboard shortcut binding in settings?","netral"
+"471","If I understand correctly, it sounds like Edit Lists are primarily designed for the beginning and end of a single segment, not the middle or concat multiple segments.
+
+And the latter is not only complicated, but also has many potential problems, such as seek, scrubs, player compatibility, frames recovery, re-encoding recognition, etc.
+
+I personally don't think it's worth it and I would avoid doing it. And I would still recommend that any case with concat and exact frame requirements, etc., is best to get into non-linear editing software and re-encode.","netral"
+"631","thanks for the PR! I made a more generic version in #3134 (a select with all the object-fit modes instead of a boolean, shared between both players). you're credited as co-author there. closing this one in favor of it","positif"
+"83","Added in 2.3.0: `@mentions` work in comments and now in card descriptions (f23ce6e0, 2413ddd1).","netral"
+"517","closing since I think it's the same as #2594. see also https://github.com/mifi/lossless-cut/blob/master/docs/troubleshooting.md#very-large-files-progress-stuck-forever","netral"
+"583","closing since it's most likely a chromium regression, tracked in #2893","netral"
 "52","We are not taking this one. Which list means done is a property of a board
 someone set up, not something the application can know, so the action would
 have to guess or be configured, and configuring it is a bigger feature than
 dragging a card.
 
-Closing this. Thanks for the work.","netral"
-"17","> PLANKA uses MAJOR.MINOR.PATCH as a version format. We do not follow the SemVer spec and never have. Features being added and features being removed are both a minor bump here. 
-
-Can you then elaborate on what `MAJOR/MINOR/PATCH` mean to you if you do not follow the Semver? Adding and removing features as minor is not something I'm not aware of. One specific case, how does major differ from minor in your project which seems to be non-standard? Having clear versioning policy would help downstream/end users with using the application. 
-
-","negatif"
-"27","Merged, thank you.
-
-Silently focusing a field and saying nothing was poor behaviour, and routing the client side validation through the same error mapping the server responses already use means there is only one place to look when the wording needs to change.
-","positif"
-"66","Yes you are right see 
-#1754 ","positif"
-"32","Thanks for this, and sorry it sat for so long.
-
-We are not taking it, but the reason is not the implementation. We already have a colour accessibility setting on the Pro side that is likely to come across to Community, and a separate due date colour scheme next to it would leave us with two settings doing overlapping work.
-
-If the motivation here was readability for colour vision deficiency rather than preference, say so and we will make sure that need is covered when that setting lands.
-","positif"
-"117","Thanks for raising. Fixed with https://github.com/timolins/react-hot-toast/pull/436","positif"
-"88","Fixed in 2.3.0 (67cd4534): the scheme now follows `ingress.tls`.","netral"
-"112","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1825) <br/>All committers have signed the CLA.","netral"
-"62","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1804) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=1804) before we can accept your contribution.<br/><hr/>**Lefteris Gillmaz** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=1804) it.</sub>","netral"
-"92","Fixed in 2.3.0: the image is built on Node.js 24.22.2, which includes the fix (`docker run --rm --entrypoint node ghcr.io/plankanban/planka:2.3.0 -v`). The nightly image has it as well.","netral"
-"89","Fixed in 2.3.0 (67cd4534): the README installs from the chart repository.","netral"
-"41","We are not taking this one.
-
-A board carries lists, cards, labels, memberships and custom field groups,
-all scoped to the project it lives in, so moving one means rewriting or
-re-resolving every one of those. That is a lot of surface for something we do
-not see people needing: a board that belongs in a different project is
-usually a board that should be recreated there.
-
 Closing this. Thanks for the work.","negatif"
-"101","Thank you @halokaya67 this made it work for me. Is there a reason why you removed the `--prod` parameter from the `ExecStart` line? because its basically already set with the `Environment=NODE_ENV=production` line?","positif"
-"3","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=724) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you all sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=724) before we can accept your contribution.<br/>**3** out of **17** committers have signed the CLA.<br/><br/>:white_check_mark: intersecato<br/>:white_check_mark: leroyloren<br/>:white_check_mark: HannesOberreiter<br/>:x: meltyshev<br/>:x: trismu7<br/>:x: IV16SL<br/>:x: bstinsonmhk<br/>:x: pbackz<br/>:x: mattboll<br/>:x: vied12<br/>:x: JeffreyTheTukkr<br/>:x: stxm<br/>:x: blyamur<br/>:x: halkeye<br/>:x: Robson Ventura Rodrigues<br/>:x: ItzAndriss<br/>:x: robsonvnt<br/><hr/>**Robson Ventura Rodrigues** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=724) it.</sub>","netral"
-"75","I reproduced this on 2.1.1 and found the root cause. The cause is the Express version, not the Planka code. Planka v2.2.0 and later already fix it.
+"757","Very niceGaryOn Nov 27, 2026, at 16:50, fxb666fdfds ***@***.***> wrote:﻿fxb666fdfds left a comment (mifi/lossless-cut#3219)
+In LosslessCut 3.70.2, right-click a segment, choose Deselect all segments, then choose Select segments by expression. Enter segment.index % 2 === 1 for displayed segments 2, 4, 6, …, or segment.index % 2 === 0 for 1, 3, 5, …. The expression uses a zero-based index and adds to the existing selection, so clear it first. Select Merge cuts and export to combine the selected segments.
+Selection and merge recipe · Expression index
 
-**Root cause**
-
-1. Planka 2.1.1 locks `express@4.22.0`. This version parses query strings with `qs.parse(str, { plainObjects: true })`. The nested `before[...]` object then has a `null` prototype.
-2. Sails validates the `type: 'json'` input with `rttc`. `rttc/lib/helpers/types.js:463` reads `v.constructor.name`. The object has no `constructor`, so the call throws `TypeError: Cannot read properties of undefined (reading 'name')`. The server answers 500, also for invalid cursors.
-3. `express@4.22.1` and later use `qs.parse(str, { allowPrototypes: true, arrayLimit: 1000 })` again. Planka v2.2.0, v2.2.1 and `master` lock `express@4.22.2`.
-
-**Test**
-
-I used an integration test on the test datastore: an archive list with 3 cards, then a request with `before[listChangedAt]` + `before[id]`, then a request with an invalid cursor.
-
-| Code | Valid cursor | Invalid cursor |
-| --- | --- | --- |
-| 2.1.1 | 500 | 500 |
-| 2.1.1, only the Express query parser changed to the 4.22.2 code | 200, correct order | 400 |
-| `master` | 200 | 400 |
-
-The `type: 'ref'` change and the SQL changes are therefore not necessary. They work around the Express bug.
-
-**Fix for 2.1.1 users**
-
-Upgrade Planka to v2.2.x, or upgrade `express` to 4.22.1 or later in the image.
-
-I think this issue can be closed.
-","netral"
-"1","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=311) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you all sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=311) before we can accept your contribution.<br/>**1** out of **5** committers have signed the CLA.<br/><br/>:white_check_mark: StevenJCorreia<br/>:x: meltyshev<br/>:x: jacqueslorentz<br/>:x: SimonTagne<br/>:x: connorlanigan<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=311) it.</sub>","netral"
-"33","Thanks for this, and for the care that went into it. I am declining it, but I want to give you the actual reasons rather than a one liner.
-
-The blocker is what happens on an existing instance. The migration leaves `due_date_expiration_notified_at` NULL on every row, so on the first sweep after upgrading, every card in the entire history with a past due date qualifies at once. On a server that has been running for a year that is hundreds of webhook deliveries in one go, fired sequentially with no limit. A backfill in the migration would fix that, setting the column for anything already overdue so only future expirations fire.
-
-Two other things I found while reading it. The query filters on `isDueCompleted: { '!=': true }`, and that column is nullable with no default, so newly created cards have NULL there and `NULL != true` is not true in Postgres. The event would never fire for any card created after the upgrade. And there is no index on `due_date` or on the new column, so the watcher does a full scan of the card table every 60 seconds by default.
-
-Beyond the bugs, we would rather not put a column on `card` for this. It is the busiest table we have, and a per card flag means the event cannot fire again if someone moves a due date into the future. A watermark holding the last swept timestamp would give the same guarantee without touching `card` at all.
-
-If you want to take another run at it along those lines, I will review it properly and faster than this time.
-","positif"
-"99","With
-```
-[Unit]
-Description=planka Service
-After=network.target
-
-[Service]
-WorkingDirectory=/opt/planka
-ExecStart=/usr/bin/npm start --production
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
-
-I get following output:
-```
-Nov 06 12:13:57 planka-server systemd[1]: Started planka.service - planka Service.
-Nov 06 12:13:57 planka-server npm[5140]: npm warn config production Use `--omit=dev` instead.
-Nov 06 12:13:57 planka-server npm[5140]: npm notice run start
-Nov 06 12:13:57 planka-server npm[5140]: npm notice run nodemon
-Nov 06 12:13:58 planka-server npm[5154]: [nodemon] 3.1.14
-Nov 06 12:13:58 planka-server npm[5154]: [nodemon] to restart at any time, enter `rs`
-Nov 06 12:13:58 planka-server npm[5154]: [nodemon] watching path(s): *.*
-Nov 06 12:13:58 planka-server npm[5154]: [nodemon] watching extensions: js,mjs,cjs,json
-Nov 06 12:13:58 planka-server npm[5154]: [nodemon] starting `node app.js`
-Nov 06 12:13:58 planka-server npm[5168]: 2026-11-06 12:13:58 [W] Custom terms not found, falling back to template
-```
-and no 503 Error","netral"
-"4","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=885) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you all sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=885) before we can accept your contribution.<br/>**0** out of **2** committers have signed the CLA.<br/><br/>:x: Marco Matrella<br/>:x: meltyshev<br/><hr/>**Marco Matrella** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=885) it.</sub>","netral"
-"119","@joonass-visma I had the same issue, this is fixed in source by #436, but the published 2.6.1 bundles were built before that merge (headless/index.mjs is byte-identical to 2.6.0's), so it will be resolved once a rebuilt release ships 🙌 ","netral"
-"90","Fixed in 2.3.0 (67cd4534): the README links this issue tracker.","netral"
-"68","pull","netral"
-"82","2.3.0 adds `@name` mentions in card descriptions (f23ce6e0, 2413ddd1), next to the existing comment mentions, plus comment replies.","netral"
-"93","Fixed in 2.3.1 (e376d8b6). In our reproduction on 2.3.0 the crash came when opening the description editor, not on the card click itself. If a plain card click still fails for you on 2.3.1, please reopen with the console error.","netral"
-"116","This looks like a linting issue caused by the unused import rather than a problem with react-hot-toast. Removing the unused import should resolve it.","netral"
-"47","We are not taking this one. Filtering by a label belongs in the filter bar,
-where every other filter lives and where the current state is visible. A
-second way in that is only reachable by hovering the right few pixels of a
-card makes the feature harder to describe, not easier to use.
-
-Closing this. Thanks for the work.","negatif"
-"45","Community ships the light version of a feature and Pro the built-out one.
-Labels here, label groups and weighting in Pro. Custom fields here, field
-types and more in Pro. Theming is on the Pro side: five themes and a
-configurable accent colour.
-
-Closing this one. Thanks for the work.","netral"
-"14","Thanks for putting this together, and for basing it on the existing Docker backup flow. The work is solid and the RBAC scoping is done properly.
-
-We're not going to merge it, and the reason has nothing to do with the implementation. Backups are the operator's responsibility and we intend to keep it that way. The moment a backup CronJob ships as part of the chart, we own it: every silent failure, every misconfigured S3 endpoint, every restore that turns out to be empty becomes our problem, and operators will reasonably assume their data is safe because we shipped the mechanism. That is a guarantee we cannot make across every environment PLANKA runs in.
-
-The Docker script is an example of an approach, not a managed feature. The chart should stay in the same category.
-
-Please keep your fork public. If you want, we can link it from the docs as a community example, clearly marked as unsupported — that way people looking for exactly this can find it, without us owning the guarantee.","positif"
-"46","Community ships the light version of a feature and Pro the built-out one.
-Labels here, label groups and weighting in Pro. Custom fields here, field
-types and more in Pro. Field types are the Pro half of custom fields, down to
-the enum on the column.
-
-The two also share an upgrade path, so the schema has to match. A column that
-exists here and not in Pro stops that upgrade rather than being carried along.
-
-Closing this one. Thanks for the work.","positif"
-"81","Added in 2.3.0 (b581a97c): per-list card count, as a board setting.","netral"
-"18","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1772) <br/>All committers have signed the CLA.","netral"
-"79","Fixed in 2.3.0 (dcf8a6d7): new cards take the active member and label filters.","netral"
-"77","What about the docker nightly build, does it contain the Node.js fix?","netral"
-"9","We don't follow the SemVer spec and never have. MAJOR.MINOR.PATCH is a number format here, not a contract. Features coming in and features going out are both a minor bump, consistently since day one. We're cutting a release in PLANKA Pro right now: 150 additions, 2.4.4 to 2.5.0.
-
-So there is nothing to withdraw. 2.2.0 and 2.2.1 stay.
-
-The ""Open Source"" wording in the nav divider was an oversight and will be fixed.","negatif"
-"56","The feature comparison (https://planka.app/features) states that this is already available in the Pro & Enterprise licenses: ""Select and act on several cards at once"". 
-
-So I guess this is already implemented, just not for the Community edition. 🥲 ","negatif"
-"110","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1824) <br/>All committers have signed the CLA.","netral"
-"98","@daniel-hiller with this Setting in the Service I still get 503 Error.
-
-I tried it with this planka.service settings
-```
-[Unit]
-Description=planka Service
-After=network.target
-
-[Service]
-WorkingDirectory=/opt/planka
-ExecStart=/usr/bin/node app.js --prod
-Environment=NODE_ENV=production
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-and
-```
-[Unit]
-Description=planka Service
-After=network.target
-
-[Service]
-WorkingDirectory=/opt/planka
-Environment=NODE_ENV=production
-ExecStart=/usr/bin/node app.js --prod
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Here the Output of `journalctl -u planka -n 100 --no-pager`.
-```
-Nov 06 12:12:52 planka-server systemd[1]: Started planka.service - planka Service.
-Nov 06 12:12:53 planka-server node[5086]: debug: Warning: since `sails.config.session.cookie.secure` is not set to `true`, the session
-Nov 06 12:12:53 planka-server node[5086]: debug: cookie will be sent over non-TLS connections (i.e. with insecure http:// requests).
-Nov 06 12:12:53 planka-server node[5086]: debug: To enable secure cookies, set `sails.config.session.cookie.secure` to `true`.
-Nov 06 12:12:53 planka-server node[5086]: debug:
-Nov 06 12:12:53 planka-server node[5086]: debug: If your app is behind a proxy or load balancer (e.g. on a PaaS like Heroku), you
-Nov 06 12:12:53 planka-server node[5086]: debug: may also need to set `sails.config.http.trustProxy` to `true`.
-Nov 06 12:12:53 planka-server node[5086]: debug:
-Nov 06 12:12:53 planka-server node[5086]: debug: For more help:
-Nov 06 12:12:53 planka-server node[5086]: debug:  • https://sailsjs.com/config/session#?the-secure-flag
-Nov 06 12:12:53 planka-server node[5086]: debug:  • https://sailsjs.com/config/session#?do-i-need-an-ssl-certificate
-Nov 06 12:12:53 planka-server node[5086]: debug:  • https://sailsjs.com/config/sails-config-http#?properties
-Nov 06 12:12:53 planka-server node[5086]: debug:  • https://sailsjs.com/support
-Nov 06 12:12:53 planka-server node[5086]: debug:
-Nov 06 12:12:53 planka-server node[5086]: 2026-11-06 12:12:53 [E] A hook (`helpers`) failed to load!
-Nov 06 12:12:53 planka-server node[5086]: Warning: connect.session() MemoryStore is not
-Nov 06 12:12:53 planka-server node[5086]: designed for a production environment, as it will leak
-Nov 06 12:12:53 planka-server node[5086]: memory, and will not scale past a single process.
-Nov 06 12:12:53 planka-server node[5086]: 2026-11-06 12:12:53 [E] Failed to lift app: Attempted to `require('/opt/planka/api/helpers/utils/is-preloaded-favicon-exists.js')`, but an error occurred:
-Nov 06 12:12:53 planka-server node[5086]: --
-Nov 06 12:12:53 planka-server node[5086]: Error: ENOENT: no such file or directory, scandir '/opt/planka/.tmp/public/preloaded-favicons'
-Nov 06 12:12:53 planka-server node[5086]:     at Object.readdirSync (node:fs:1630:26)
-Nov 06 12:12:53 planka-server node[5086]:     at Object.<anonymous> (/opt/planka/api/helpers/utils/is-preloaded-favicon-exists.js:10:4)
-Nov 06 12:12:53 planka-server node[5086]:     at Module._compile (node:internal/modules/cjs/loader:1929:14)
-Nov 06 12:12:53 planka-server node[5086]:     at Object..js (node:internal/modules/cjs/loader:2060:10)
-Nov 06 12:12:53 planka-server node[5086]:     at Module.load (node:internal/modules/cjs/loader:1651:32)
-Nov 06 12:12:53 planka-server node[5086]:     at Module._load (node:internal/modules/cjs/loader:1443:12)
-Nov 06 12:12:53 planka-server node[5086]:     at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
-Nov 06 12:12:53 planka-server node[5086]:     at Module.require (node:internal/modules/cjs/loader:1674:12)
-Nov 06 12:12:53 planka-server node[5086]:     at require (node:internal/modules/helpers:157:16)
-Nov 06 12:12:53 planka-server node[5086]:     at /opt/planka/node_modules/include-all/lib/help-include-all-sync.js:293:33
-Nov 06 12:12:53 planka-server node[5086]:     at Array.forEach (<anonymous>)
-Nov 06 12:12:53 planka-server node[5086]:     at _recursivelyIncludeAll (/opt/planka/node_modules/include-all/lib/help-include-all-sync.js:178:11)
-Nov 06 12:12:53 planka-server node[5086]:     at /opt/planka/node_modules/include-all/lib/help-include-all-sync.js:207:33
-Nov 06 12:12:53 planka-server node[5086]:     at Array.forEach (<anonymous>)
-Nov 06 12:12:53 planka-server node[5086]:     at _recursivelyIncludeAll (/opt/planka/node_modules/include-all/lib/help-include-all-sync.js:178:11)
-Nov 06 12:12:53 planka-server node[5086]:     at includeAll (/opt/planka/node_modules/include-all/lib/help-include-all-sync.js:317:5)
-Nov 06 12:12:53 planka-server node[5086]: --
-Nov 06 12:12:53 planka-server node[5086]: 2026-11-06 12:12:53 [E] More details (raw): ENOENT: no such file or directory, scandir '/opt/planka/.tmp/public/preloaded-favicons'
-Nov 06 12:12:53 planka-server node[5086]: 2026-11-06 12:12:53 [W] Custom terms not found, falling back to template
-Nov 06 12:12:53 planka-server node[5086]: 2026-11-06 12:12:53 [E] A hook (`orm`) failed to load!
-```","netral"
-"91","Fixed in 2.3.0 (2d289cd3): pagination cursors are now deterministic, which also fixes skipped and repeated cards with filters. Thanks @HannesOberreiter for the analysis.","netral"
-"85","Added in 2.3.0 (76607f2b): set `DATABASE_URL__FILE` to a secret file.","netral"
-"58","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1796) <br/>All committers have signed the CLA.","netral"
-"51","Community ships the light version of a feature and Pro the built-out one.
-Labels here, label groups and weighting in Pro. Custom fields here, field
-types and more in Pro. Linked cards sit on the Pro side of that line.
-
-The two also share an upgrade path, so the schema has to match. A column that
-exists here and not in Pro stops that upgrade rather than being carried along.
-
-If you want the work to land somewhere, the same idea built on the existing
-REST API rather than in the schema is something we would look at.
-
-Closing this one. Thanks for the work.","netral"
-"25","Merged, thank you. This is an unusually well written PR.
-
-You found the actual cause rather than patching the symptom, and pointing out that cards don't have the bug because `selectNextCardPosition` already works off the filtered array made it obvious where the fix belonged. Verifying it against a live instance with a 72 task checklist and checking the persisted positions in Postgres is more than we ask for and exactly what made this easy to review.
-
-One note on the merge: it conflicted with the icon button tooltips that landed in the meantime, which had added a `Tooltip` import to the same file. Both imports stay except `useToggle`, which your change makes redundant.
-","positif"
-"63","your nginx config has no websocket upgrade headers.","netral"
+—Reply to this email directly, view it on GitHub, or unsubscribe.Triage notifications, keep track of coding agent tasks and review pull requests on the go with GitHub Mobile for iOS and Android. Download it today!
+You are receiving this because you authored the thread.Message ID: ***@***.***>","positif"
 "50","We are not taking this one. The modal saves as you change things, so an OK
 button would suggest a confirmation step that does not exist. Closing it with
 the X or by clicking outside already does what this would do.
 
 Closing this. Thanks for the work.","netral"
-"54","Community ships the light version of a feature and Pro the built-out one.
-Labels here, label groups and weighting in Pro. Custom fields here, field
-types and more in Pro. Card priority sits on the Pro side of that line, and
-Pro models it differently, so the column would diverge as well as duplicate.
+"482","Have you read the extensive [documentations](https://github.com/mifi/lossless-cut/blob/master/docs/index.md) carefully written by the author?
 
-The two also share an upgrade path, so the schema has to match. A column that
-exists here and not in Pro stops that upgrade rather than being carried along.
+In any normal workflow, using the <kbd>i</kbd>, <kbd>o</kbd> and seek shortcuts is already very fast. If you need to do it in batches, you can just add markers through <kbd>+</kbd>, and then batch edit segments by expression. You can even do more bulk operations and exports via external scripts and [APIs](https://github.com/mifi/lossless-cut/blob/master/docs/api.md).
 
-Closing this one. Thanks for the work.","netral"
-"30","Merged, thank you. The create admin script genuinely had no validation and it should have.
-
-We reworked the seed part before releasing, and it is worth explaining why. `db/init.js` runs the seed on every container start, not only the first, so nothing in there can throw. The check for an existing user was the sharpest case: after the first start the default admin exists by definition, so every restart after that would have ended in a container that would not come up. The insert there is wrapped in a `try` and falls back to an update precisely because it is expected to run again, and that path was no longer reached.
-
-The email check had the same shape but a narrower reach. `validator.isEmail` rejects `admin@localhost`, which a lot of self-hosted setups use, so those instances would have stopped starting after an upgrade.
-
-The seed now reports bad input and skips it, the way your username handling already did. The interactive script keeps the strict validation, which is where a person is there to read it and type again. That part is exactly right.
-","netral"
-"80","Added in 2.3.0 (b581a97c): a board setting shows how many cards a list holds, on the add-card button.","netral"
-"102","Removing --prod was left over from my troubleshooting (I tried that first based on the earlier suggestion here, and it didn't help). The actual fix is only the HOME line. I've since tested ExecStart=/usr/bin/node app.js --prod together with Environment=HOME=/root and it starts fine too. With Environment=NODE_ENV=production set, --prod is redundant anyway, since both put Sails in production mode, so either form works.","netral"
-"49","We are not taking this one. Two columns and a panel for a field that, judging
-by the screenshot, is a block of text sitting above the lists and pushing the
-board down. A board that needs explaining usually needs a card that explains
-it.
-
-Closing this. Thanks for the work.","netral"
-"105","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1821) <br/>All committers have signed the CLA.","netral"
-"36","This is the most useful translation PR we have had in a while, and I want to be straight with you about what happened to it.
-
-We merged a bulk pass on September 8th that filled the missing keys in every locale, so the new strings in your PR now collide with ours. That part is redundant through no fault of yours, your PR was open first.
-
-The other 44 changes are not redundant at all, and we have taken them. You caught things nobody had looked at in years: `Ta bort from tavla` with the English word still in it, `serverConnectionFailed` left completely untranslated, ""bräden"" for boards when the rest of the file says ""tavlor"", ""E-mail"" instead of ""E-postadress"", and the date format block still carrying the English ""at"". Those are real bugs, and the format block in particular is something our own tooling cannot detect.
-
-Your corrections to the existing strings are in, along with the login and markdown editor ones, and we kept our versions of the new keys so the file ends up consistent. It is on master now.
-
-If you want to go through the new strings we landed and fix anything that reads badly in Swedish, please do. You clearly know this file better than we do.
-","positif"
-"70","@dependabot rebase","netral"
-"74","Just as heads up and tmp solution for anyone. Simple make your own shell around it. 
-
-```Dockerfile
-FROM node:22.23.4-alpine AS node
-
-FROM ghcr.io/plankanban/planka:2.2.1
-USER root
-COPY --from=node /usr/local/bin/node /usr/local/bin/node
-RUN apk -U upgrade --no-cache
-USER node
-```
-
-```bash
-# Compose file
-services:
-  planka:
-    build: ./planka
-....
+For the requirements in your example you only need:
+- Add markers use <kbd>+</kbd> shortcut key
+- Right click and select [`Edit segments by expression`](https://github.com/mifi/lossless-cut/blob/master/docs/expressions.md#edit-segments-by-expression)
+- Convert markers to segments via expression:
+```js
+{ ...(segment.end == null && { start: segment.start - 15, end: segment.start + 15 }) }
 ```","netral"
+"77","What about the docker nightly build, does it contain the Node.js fix?","netral"
+"542","tracking this in #1884 (allowing ""none"" as the wheel modifier)","netral"
+"599","closing since this can be done by exporting the project (File → Export project (LLC)…) and then Segments → Clear all segments. you can switch back with File → Import project (LLC)…
+implementing this is not trivial and relatively high risk","netral"
+"664","closing since the ""Segments to chapters"" export mode does this (see above), and the naming/placement is tracked in #2892","netral"
+"668","closing because of no response. will reopen if you can provide the requested info (the tests I asked about above)","negatif"
+"470","Hi. I was wondering if it's normal for the program to take a very long time to just render the waveform of a part of long videos. It's been a pain trying to cut some livestreams because some parts don't seem to render at all.
+Strangely enough, I tried running the logged ffmpeg commands in my terminal, and it took at most 12 seconds to render a simple segment.
+
+I was also wondering if using `-ss` before `-i` could help speed up the audio seek. As far as I know, audio codec packet boundaries are defined in the stream, so it should be possible to retrieve exact timestamp cuts, allowing for faster waveform generation.","negatif"
+"569","losslesscut now shows an OS notification when export is done (since 3.62.0), which plays the system notification sound","netral"
+"716","this is basically #2505. for now you can use labels as groups and select them with ""select segments by label/expression"", see https://losslesscut.app/docs/recipes#export-segments-with-the-same-label-into-their-own-file. tag improvements are tracked in #427.","netral"
+"579","unfortunately files with different resolutions can't be merged losslessly, that would require re-encoding (scaling or black bars). see #372","negatif"
+"477","> Dürüst olmak gerekirse, neyden bahsettiğinizi hiç anlamıyorum. ""İşleme"" derken neyi kastediyorsunuz? Ve ""boş kareler""?
+> 
+> Her neyse, eğer ""dışa aktarma"" işleminden bahsediyorsanız, hem en son sürüm hem de önceki sürümler çok hızlı olmalı, çünkü LLC yeniden kodlama yapmıyor, bunun yerine `ffmpeg`kayıpsız `-c copy`dışa aktarma yöntemini kullanıyor.
+> 
+> Olağan dışı uzun bekleme süreleri yaşarsanız, lütfen durumunuzu ayrıntılı olarak açıklayın, kayıtları, işlem sürecinin ekran kayıtlarını ve gerekirse video örneklerini sağlayın.
+
+Exactly, I'm talking about the ""export"" time.
+
+In the LLC settings, if ""keyframe cut mode"" is off, it leaves a gap in the video; When the clipping is enabled, no matter where you crop the video, it will start from the main frame, not from where you cropped it.
+
+I usually keep it turned off.
+
+In older versions, exporting didn't take long regardless of the video resolution, but the latest version exports slowly.","netral"
+"119","@joonass-visma I had the same issue, this is fixed in source by #436, but the published 2.6.1 bundles were built before that merge (headless/index.mjs is byte-identical to 2.6.0's), so it will be resolved once a rebuilt release ships 🙌 ","positif"
+"547","this should be fixed now in #3118: ctrl+wheel up (and trackpad pinch out) zooms in again, regardless of the invert timeline setting (which now only affects seeking). it will be in the next nightly build https://mifi.no/llc/nightly/ and the next release. sorry for the back and forth!","positif"
+"755","In LosslessCut 3.70.2, right-click the segment in the right-hand list, choose **Select only this segment**, and click **Export**. In normal cutting mode the export uses that one selected segment and leaves the other segments in the project. If the option is missing, turn off **Invert segments** first.
+
+[Segment menu](https://github.com/mifi/lossless-cut/blob/2610284b6c9a68db124a7a2ef436464ce41ea1d2/src/renderer/src/SegmentList.tsx#L109-L127) · [Export selection](https://github.com/mifi/lossless-cut/blob/2610284b6c9a68db124a7a2ef436464ce41ea1d2/src/renderer/src/hooks/useSegments.tsx#L929-L941)","netral"
+"68","pull","netral"
+"651","closing since this is an ffmpeg bug (https://trac.ffmpeg.org/ticket/10525). like I said above, the workaround is to disable the subtitle track","netral"
+"462","Same here. Ctrl+wheel up zooms out, regardless of the ""invert timeline trackpad/wheel direction"" setting. I would expect it to do the opposite. I am using 3.69.0.
+
+Sorry for the late response, but I didn't have a video to cut recently.","negatif"
+"648","closing since it fails with the plain ffmpeg command above too, so it needs to be fixed in ffmpeg","netral"
+"593","could you try to first export each file separately to TS (mpegts) without cutting, and then merge those? that sometimes gives them a common timebase, see https://github.com/mifi/lossless-cut/blob/master/docs/troubleshooting.md#merge--concat-results-in-corrupt-or-broken-parts","netral"
+"672","closing since it's tracked in #250","netral"
 "15","So, because you’ve been doing it wrong since day one, you’ve decided to keep doing it wrong.
 That says it all.
 
 _plonk_","negatif"
-"20","## [2.5.0] - 2026-09-06
---
- 
-Our biggest release so far: phones and tablets, a new look with five themes, a
-personal dashboard, cards on more than one board, boards you can open to
-everyone, four ways to read a whole project, PDF and HTML exports, live
-presence, templates, and a lot of polish. Two large areas ship as previews and
-are marked as such.
- 
-### Added
- 
-**Phones and tablets** — a layout built for touch, chosen by how you point rather than by window size, so tablets get it in landscape too.
- 
-* **Board bar**: a floating pill with previous/next list, a **+** that adds and opens a card in view, and a **...** for the header actions a phone has no room for.
-* **Swipe** between lists, between cards, and pull a card aside, down (archive/delete) or up (its actions).
-* **Drag and drop reworked for touch**, with feedback and no accidental text selection.
-* Finger-sized menus, safe-area-aware layouts, bigger type, a header and toolbar that fold down to a 390px phone, a full-screen notepad.
- 
-**Look and feel**
- 
-* **Five themes (Beta)**: Default, Dark, Elegant, Frosty, Dark Ice — from the user menu, or automatic to follow your OS; the top bar can carry its own. *Rough edges remain in some dialogs.*
-* **Instance-wide accent colour**, set once in administration.
-* **Card density**: Condensed, Medium, Spacious or Loose.
-* **Colour-blind mode** for labels and list colours (protanopia, deuteranopia, tritanopia).
-* **Project backgrounds**: a colour plus an optional tileable pattern, mirrored on the home-screen tiles.
-* **A Visual tab** in settings gathers everything that decides how the app looks.
-* Neighbouring lists with the same name and type read as one column; settings are per user and apply instantly across tabs.
- 
-**Home screen and dashboard (Alpha)** — *an early preview; panels, layout and settings will still change, and some panels are placeholders.*
- 
-* **Personal dashboard** built from panels you pick: clock, my week, my focus, team pulse, arrivals, hotspots, activity, ""important but forgotten"", waiting on you, collaborators, and more. Each panel has its own settings.
-* **Notepad**: a personal scratchpad on the home screen.
-* **Open a card without leaving the page**, as an overlay from a panel, collection or search result, with comments, fields and attachments.
-* **Global search redesigned**: cards, boards and attachments in one layout that reflows to narrow screens.
-* PLANKA remembers where you left off (home scroll, last project, board position).
- 
-**Boards and navigation**
- 
-* **Board overview**: mini previews of every board in a project; tabs collapse into a dropdown when space is tight.
-* **Timeline view**: dated cards as bars on a twelve-month axis — drag to move dates, group by member or label (editors only for the handles).
-* **Read a whole project at once**: calendar, map, timeline and media wall across all boards, each still deciding what you may see.
-* **Media view**: every attachment of a board, filterable.
-* **Saved filters** (personal, per board) and **filter by date** (from/between/until, start or due).
-* **Flash recent cards**: pulse what changed last, optionally on every board entry.
-* **Board movement modes** (off / relative / delayed).
-* **Paste onto a board**: text, links, images or files, with a preview; links become link cards.
-* **A deep link survives login**, and ""auto open the last site"" reopens where you were.
- 
-**Adding cards**
- 
-* **One card chooser everywhere**: blank card, clipboard, and the templates the board offers — from every view, the inbox/archive/trash, the calendar, the map and the phone bar.
-* **Start a card of a particular type** from the chooser's second page.
-* **A blank card is saved only once you write in it**, and leaves nothing behind if closed untouched.
-* **Paste a card** (Ctrl+V) from text, a link, an image or a file, after a preview; a link to a card here reveals it instead of duplicating.
-* **Turn a to-do into a card**, taking its assignee with it.
- 
-**Templates**
- 
-* **Templates live in template projects**: library boards hold the cards you reuse. Keep your own catalog; catalogs shared with you or published globally are offered too.
-* **A board decides what it offers**: pick templates from any catalog you can reach, order them, and choose the set each role sees.
-* **Save a card as a template** from the toolbar, choosing where it lands.
-* **Board templates**: publish a whole board as a global template, and decide which roles create freely and which only from a template.
-* **Demo data on request**: an admin can generate (and auto-revert) a demo project.
- 
-**Linked cards**
- 
-* **A card can appear on more than one board**: paste its link with Ctrl+Y for a stand-in showing the original's content; what you write through it reaches the real card.
-* **The board you are on decides what you may do** — the rights that count are the ones you hold where the link sits, not on the source board.
-* **Full or read-only**: a read-only link refuses every change and wears a red corner; narrowed by any editor here, widened again only by an editor of both boards.
-* **List, members and labels stay local**, so the same card can carry different people and labels on each board.
-* A coloured frame marks it as a window; archiving, moving, unlinking and duplicating act on the stand-in.
- 
-**Cards**
- 
-* **New cards open instantly** and save only when you are done.
-* **Long descriptions load on demand**, keeping big boards fast.
-* **The next occurrence of a recurring card** shows as a chip with a countdown.
-* **Labels survive the archive** and are restored even if deleted meanwhile.
-* Separate start/due chips, a bottom bar with page indicator and next-card navigation, confirmation on duplicate.
- 
-**Labels**
- 
-* **Project-wide labels**: one shared vocabulary maintained in the project settings, marked with a globe in every board's picker; promote up or push down without losing it from cards.
-* **Label groups** by type, context, attribute, area or topic; a group can be single-select (one status/priority per card).
-* **Weight and nudge level**: heavy labels that go quiet resurface in the dashboard and nudge the responsible after 3, 7 or 14 days.
-* **Automatic contrast** keeps text readable in every theme; optional rounded-pill labels.
- 
-**Custom fields**
- 
-* **Fields now have a type**: text, number, date, currency, yes/no, URL or dropdown, each with the right input and display.
-* **Dropdowns with predefined values**, optionally allowing free entry.
-* **Repeatable field groups**: many records on one card (contacts, line items, test runs), shown as a sortable table; up to 50 per card by default.
- 
-**Attachments and images**
- 
-* **Inline image previews**: a display-optimised copy; the original stays available, and admins can decide whether originals are kept.
-* **Attachments name themselves** (IMG_20260714_183501.jpg becomes ""Image"").
-* Delete or rename a single attachment from its row; individual attachments can be hidden from guests.
- 
-**Working together**
- 
-* **Presence**: online, idle or away on the avatar, on boards and in user lists; offline status can be hidden.
-* **Editing a description together**: see when someone else is writing, ask to take over if they go idle, drafts kept locally.
-* **Share a card**: a link to a single card for people outside the board, or ask a colleague to show you one of theirs.
-* **Teams**: give a whole team access to a board at once, kept in sync; project managers can maintain a project's own teams; a team can be assigned to a card like a person.
-* Accounts can be banned as well as deactivated.
- 
-**Exports**
- 
-* **PDF export** for boards and single cards (description, labels, fields, attachments, notes section).
-* **HTML export** for boards: one self-contained file with images embedded.
- 
-**Pinboards, public boards and guests**
- 
-* **Pinboards**: open a board to everyone signed in — read-only, under their own name, nobody added to the member list.
-* **Public boards**: open selected boards to visitors without an account, by link or in a directory; what they see is per board, and they cannot create or change anything.
-* **Update interval for visitors** is a project setting (real time, or 3/5/15/60 minutes); signed-in users keep live updates.
- 
-**Personal preferences**
- 
-* **Edit mode**: always on, remembered, or off every time.
-* **An inactivity cover**: a curtain with time, date and quote after a while idle; the press that lifts it does nothing else.
-* **A keyboard shortcuts panel** in the user menu.
-* Every setting that could not explain itself by its label now carries a hint.
- 
-**Administration**
- 
-* **Two-factor authentication (TOTP)** for non-SSO accounts: authenticator app, ten recovery codes, optional 30-day trusted browsers (listed, individually revocable); admins can reset 2FA. OIDC logins are unaffected.
-* **Auto-logout on inactivity** (2 minutes to a week, or never) with a 30-second warning; activity in any tab keeps you signed in.
-* **Delete permission can be revoked**: editors keep editing but lose permanent removal; on by default.
-* **Login rate limiting**: failed sign-ins counted per address and per account; wrong second-factor codes counted against the pending login and end it when spent.
-* One edit dialog per user (profile, credentials, API key, avatar); login welcome message (Markdown) and cover set in administration.
-* **`LOG_FILE=none`** keeps console output only; **`SERVER_INSTANCES`** sets the worker count; **`OIDC_END_SESSION_ON_LOGOUT=false`** leaves you signed in at your provider; **`BACKUP_PASSPHRASE`** encrypts the backup archive.
- 
-### Changed
- 
-* **Boards scroll freely on desktop** instead of snapping list by list (see board movement modes).
-* **Image downloads default to the display-optimised copy**; the original is still one click away in the viewer.
-* **Redesigned user settings and About dialog**, with clearer messages when a username, e-mail or password is rejected.
-* **A team is managed by whoever owns it** — instance-wide teams by admins, a project's teams by its managers; no one is offered another project's teams any more.
-* **The file log is capped** at 10 MB across three rotating files.
-* **The Helm chart mounts `/app/.tmp` as an emptyDir** in every configuration (`tempStorage.sizeLimit` caps it).
-* PLANKA warns on start when `SECRET_KEY` is the example key, missing, or shorter than 32 characters.
- 
-### Fixed
- 
-* Emoji and special characters in avatar initials
-* S3 request checksum calculation
-* Excessive memory use from unlimited proxy file descriptors
-* Readability in dark mode across dialogs, the editor and administration
-* Card dragging: grab offset, stacking order, redundant scrolling
-* A due date picked in the afternoon is due at end of day, not the minute you picked it
-* A drag interrupted by switching windows no longer swallows your next click
-* Reopening a board while it is being worked on no longer takes the tab down
-* Cards opened away from their board support comments, restoring, moving and deleting
-* A failed upload no longer leaves its temporary file behind
-* A single-string OIDC role claim is understood, and a mapping that matches nothing now says so in the log
-* Missing translations across the dashboard, search, presence, teams and card navigation
- 
-### Security
- 
-* **The second factor is asked for even when the terms have changed.** Accepting the terms handed out a full session before the second factor was reached, so someone with only the password could sign in without it. Only instances that changed their terms text were exposed; the stock terms never trigger it.
-* **A file route stays inside the directory it serves.** Shared files, avatars, background images and favicons resolved their path against a shared upload root, so a request could walk into the directories behind a session check. Each route is now confined to its own directory, on disk and on S3.
-* **A link preview cannot be steered onto the internal network.** Redirects and page-declared icons were followed without re-checking the address; every hop, and the icon's own address, is now checked, and private, loopback and link-local addresses (including `169.254.169.254`) are refused.
-* **A ban survives a single sign-on.** A ban was read on password login only, so a banned user could sign back in through their identity provider and be reactivated on the way. Every login path now reads it.
-* **A guest can no longer copy out what a board hides from it** by saving a card as a template.
-* **Leaving a group takes its board access with it** — removal used to leave the granted board memberships behind.
-* **A board offers only the templates whoever set it up can reach**; foreign template ids are dropped rather than pulled across in full.
-* **Group rosters stay with the people who administer them**: a guest no longer receives every bound team's members and their profiles.
-* **A card's record list asks about the card, not merely the board**, and a card can no longer be moved onto a collection board.
-* **The user search answers within your own boards and projects** and turns the public visitor away, instead of handing out the whole directory.","netral"
-"71","@dependabot rebase","netral"
-"2","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=44) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you all sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=44) before we can accept your contribution.<br/>**0** out of **2** committers have signed the CLA.<br/><br/>:x: newhinton<br/>:x: meltyshev<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=44) it.</sub>","netral"
-"35","Thank you for this, and apologies for leaving it open so long.
+"535","hi! thanks for the kind words! closing since this happens with plain ffmpeg too, so it needs to be fixed in ffmpeg","positif"
+"605","you can get close with Segments → Align segment times to keyframes before exporting (3.69.0 has a new mode ""Segment start to previous keyframe and end to next keyframe""), then the times in the file name are the keyframe times. it's not always exact though, because ffmpeg sometimes starts from an earlier keyframe, see #1216. closing since it's tracked there","netral"
+"717","i can't reproduce this from the description, and the portableapps version isn't one i maintain (https://losslesscut.app/docs/installation#unofficial-versions). please try the official 3.70.2 from losslesscut.app, and if export is still slow, open a new issue with the log from the ""last ffmpeg commands"" page and details about the file.","netral"
+"518","closing since I think I answered it above","netral"
+"633","closing since it's tracked in #2693","netral"
+"56","The feature comparison (https://planka.app/features) states that this is already available in the Pro & Enterprise licenses: ""Select and act on several cards at once"". 
 
-We merged a bulk translation pass on September 8th that filled the missing security and two factor strings across all locales, zh-TW included. Your PR predates that by a month, so the delay is on us.
-
-I am closing this because the keys are covered now. If the wording we landed reads wrong to you anywhere, please open a PR against it. Corrections to existing strings are more valuable to us than new keys, and they will not run into the same problem.
-","positif"
+So I guess this is already implemented, just not for the Community edition. 🥲 ","netral"
+"572","closing since FILE_EXPORT_COUNT can be used for this like i said above https://github.com/mifi/lossless-cut/blob/master/docs/file-name-template.md","netral"
 "7","I think it is just pretty funny to do the sso-tax at a time when code isnt the bottleneck anymore. how long until planka is a oneshot app?
-https://www.scrum.org/resources/blog/bottleneck-was-never-code","netral"
-"73","@dependabot rebase","netral"
-"57","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1795) <br/>All committers have signed the CLA.","netral"
-"39","We are not taking this one.
+https://www.scrum.org/resources/blog/bottleneck-was-never-code","negatif"
+"652","closing since it's tracked in #254","netral"
+"744","If you playback the file and say at 00:01:00:000 the issue occurs stop or back up to 00:00:50:000 and it's not there in LosslessCut but restart playback from the begining and there it is the the exact same spot.
 
-The endpoint returns every card where the current user is a member or the
-author, and checks nothing else. Everywhere else in the API a card is reached
-through its board and the controller confirms the board membership first. This
-one does not, so somebody who created a card on a board they were later
-removed from still gets that card back, with its labels, tasks, attachments
-and custom field values.
+Issue occurs approx every 18 to 24 sec of playback as in one perticular file in this case a different one than the wentworth one but this time a batwoman one both with HEVC video and both had EAC audio. The issue was found at approx 00:00:22:000 and then again at 00:00:44:000.
 
-There is also no limit and no paging, so the response grows with the instance,
-and `included` carries memberships whose users are not in it, which a client
-cannot resolve.
+Also noticed a severe WOW or sound warble duing playback that doesn't occur when the file is played back in VLC.","netral"
+"688","it’s possible, but i don't think shortcuts should fire while typing in a field, because they’d conflict with normal text editing (ctrl+a, ctrl+z, arrows etc). so you need to press enter or esc first","netral"
+"480","I have created a test video for this feature. For now its is available [here](https://github.com/Nexusnui/lossless-cut-fixtures/blob/master/Crop_Aspect_Ratio_Test.mp4). It should be available in https://github.com/mifi/lossless-cut-fixtures when my pullrequest there gets merged.
 
-The want behind it is reasonable. Scoped through board membership the way
-`cards/show` does it, paged, and returning what the response references, it is
-something we would look at.
+Here are 3 tests you can do with the video:
 
-Closing this. Thanks for the work.","netral"
-"115","Checking in once more on this PR. The change minifies CSS inside template literals during the build while preserving interpolations. If the approach is not a fit, I am happy to close it.","netral"
+Test 1 creating Segments on every crop change:
+Run ""Detect cropped scenes"" with default settings.
+This should create 9 segments.
+
+Test 2 create segments where the aspect ratio is 4:3:
+Run ""Detect cropped scenes"" with width set to 530, default values otherwise.
+This should create 3 segments.
+
+Test 3 create segments where the aspect ratio is 21:9:
+Run ""Detect cropped scenes"" with height set to 360, default values otherwise.
+This should create 2 segments.","netral"
+"710","thanks for the heads up! closing since there's nothing to fix on my side. note that i can't provide support for third party builds (see https://losslesscut.app/docs/installation#unofficial-versions), so packaging-specific problems should go to your tracker, but real app bugs are welcome here.","positif"
+"624","thanks a lot for digging into this and for the detailed PR! it reproduces with a test file where all audio clusters come after the video. however the two-pass + merge approach breaks a/v sync: ffmpeg resets each merge input to start at 0, so when keyframe cut is off the video (starting at the next keyframe) and the audio end up several seconds apart, and even with keyframe cut there's a small offset. it also reorders the tracks (audio goes last).
+
+I'd rather not add a workaround like this before we know where these files come from, so closing this and continuing in #3013","positif"
+"533","added in 3.65.0: <kbd>shift</kbd>+<kbd>alt</kbd>+<kbd>up</kbd>/<kbd>down</kbd> = ""Jump & seek to previous/next segment"" (and <kbd>shift</kbd>+<kbd>alt</kbd>+<kbd>pageup</kbd>/<kbd>pagedown</kbd> for first/last). there's also a ""Focus segment at cursor"" keyboard action you can bind a key to. https://github.com/mifi/lossless-cut/releases/tag/v3.65.0","netral"
+"481","Duplicate of https://github.com/mifi/lossless-cut/issues/2927#issuecomment-4727491482","netral"
+"114","I might try https://github.com/pallets-eco/flask-security as a potential replacement.","netral"
+"465","cannot answer because none of the requested info is provided","netral"
+"539","I meant an option to not have to use a modifier for keyframe-seeking with the mouswheel.","netral"
+"557","closing since there's been no reply. if it still happens, feel free to comment with more info and i'll reopen","netral"
+"469","Hi! Maybe that feature request was forgotten, so I'm bumping it with benevolence. 
+
+I would find it a huge quality of life improvement: ""change that setting automatically, e.g. when Merge is selected, default to make_non_zero; when the mode is changed again, revert to the previous value, be it auto or whatever the user selected. This would save a ton of clicking.""
+
+I love LosslessCut! 👍🏻","positif"
+"509","closing because of no response. will reopen if you can provide the requested info","netral"
+"93","Fixed in 2.3.1 (e376d8b6). In our reproduction on 2.3.0 the crash came when opening the description editor, not on the card click itself. If a plain card click still fails for you on 2.3.1, please reopen with the console error.","netral"
+"117","Thanks for raising. Fixed with https://github.com/timolins/react-hot-toast/pull/436","positif"
+"601","this should be fixed since 3.67.0, keyboard handling was rewritten and the native select all doesn't trigger anymore when cmd+a is bound to an action. feel free to reopen if you still see it in the latest version","netral"
+"585","closing since it's tracked in #1027. you could try copying the metadata with exiftool like described there and see if lightroom picks up the right time","netral"
+"698","According to [Electron builder docs](https://www.electron.build/docs/snap/) one should use core24 for proper wayland support.","netral"
+"24","Took me a moment to find it -> Board, unlocked to edit -> preferences and there last one is ""expand tasks list by default'","netral"
+"529","closing because of no response. as far as I know ffmpeg (which losslesscut uses) doesn't support N-RAW, so there's not much losslesscut can do until ffmpeg supports it","netral"
+"95","This should not have been posted here. [SECURITY.md](https://github.com/plankanban/planka/blob/master/SECURITY.md) is explicit: report security issues to security@planka.group, and do not create public issues for them.
+
+Your proof of concept also doesn't work as written: Apprise rejects `http://` URLs, so no request is made. Responses are never returned to the user either.
+
+Notification services reaching internal hosts is intended, since self-hosted instances use them to reach internal services. Operators control outgoing HTTP with `OUTGOING_BLOCKED_IPS`, `OUTGOING_ALLOWED_IPS` and `OUTGOING_ALLOWED_HOSTS`, and the usable services with `APPRISE_ALLOWED_SCHEMAS`.
+
+Closing. Use the documented channel next time.","negatif"
+"502","yea like qupig said, losslesscut doesn't re-encode so it can't compress. handbrake is a good tool for that. if you just want to split it into <50mb parts, there's Segments -> Create byte sized segments","netral"
+"635","closing since it's tracked in #330","netral"
+"588","closing since it's tracked in #1522","netral"
+"628","the mkv/webm case (b-frames, cut starting one keyframe too early) should be fixed by #3131: losslesscut now compensates for ffmpeg's 3/23s seek offset with `-ss` + `-itsoffset`. it's in the nightly https://mifi.no/llc/nightly/ but only tested on synthetic test files so far, so feedback with real files is welcome. other formats without AVFMT_SEEK_TO_PTS (e.g. mpegts, avi) and cuts with external files added aren't covered yet","positif"
+"706","oh, works now","positif"
+"82","2.3.0 adds `@name` mentions in card descriptions (f23ce6e0, 2413ddd1), next to the existing comment mentions, plus comment replies.","netral"
 "21","For anyone still hitting this (like me a few weeks ago): the white screen / infinite loading spinner is caused by BASE_URL mismatch. Planka bakes BASE_URL into the frontend bundle to load static assets and open the WebSocket connection. When you access Planka from an origin different than BASE_URL, the browser blocks loading main.js with a CORS error (something like ""the request client is not a secure context and the resource is in a more-private address space"").
 
 Since Planka doesn't support multiple URLs natively, here's a workaround that fully fixed it for my single-user Tailscale setup:
@@ -659,80 +241,249 @@ Since Planka doesn't support multiple URLs natively, here's a workaround that fu
 
 3. From remote devices, always access Planka via the LAN IP (not the 100.x Tailscale IP). Tailscale tunnels the traffic to your LAN transparently, so the browser only ever sees the LAN origin — which matches BASE_URL, so no CORS error.
 
-Works both at home (direct LAN access, Tailscale not even needed) and remotely (through the tunnel). Hope this saves someone the debugging time!","netral"
-"19","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1773) <br/>All committers have signed the CLA.","netral"
-"67","Thanks for the report
+Works both at home (direct LAN access, Tailscale not even needed) and remotely (through the tunnel). Hope this saves someone the debugging time!","positif"
+"541","Related #3075","netral"
+"603","found while reviewing #3109: for input formats without `AVFMT_SEEK_TO_PTS` (e.g. matroska, but not mp4/mov) where a stream has b-frames, ffmpeg subtracts 3/23s (~0.13s) from the input `-ss` before seeking (fftools/ffmpeg_demux.c). so a start on a keyframe, or up to ~0.15s after it, lands on the previous keyframe, and with `-c copy` + `-avoid_negative_ts make_zero` that whole extra GOP ends up in the output. this probably explains #2804 (mkv affected, mp4 not). a possible workaround: `-copyts`, input `-ss` at the cut start, and output `-ss` at the decode time of the last keyframe at or before the start","netral"
+"758","I have a fix for this with tests: detection now also makes a segment from the start of the range to the first change and from the last change to the end, without zero-length segments when a change is right at the start or end. I'll open a PR shortly.","positif"
+"4","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=885) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you all sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=885) before we can accept your contribution.<br/>**0** out of **2** committers have signed the CLA.<br/><br/>:x: Marco Matrella<br/>:x: meltyshev<br/><hr/>**Marco Matrella** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=885) it.</sub>","netral"
+"472","> no codec support to re-encode as MP3
 
-fixed with the next version ","positif"
-"55","The binding is deliberate, though the history behind it is not obvious from
-here.
+lossless-cut is a **`lossless`** cut tool that does not re-encode!
 
-The shortcut was added to mimic Trello, where archive is c. It shipped on v,
-and v is what archives in Pro as well, where c collects a card instead. We
-would rather have one key layout across both editions than match Trello on a
-single key, so moving archive to c here would take the two apart and land it
-on a key that already means something else.
+> I had other MP4 files exported into MP3 just fine for the last few years
 
-So v stays. What was actually missing is that Community documented its
-shortcuts nowhere, which is why trying keys was the only way to find out.
-That part is fixed: 2.2.2 adds a shortcuts dialog to the user menu listing
-what a board responds to, v among them.
+No way, the MP3 format cannot accommodate MP4 or AAC.
 
-Closing this. Thanks for the report, and for tracking down where the c came
-from.","netral"
-"34","Thank you for this, and I am sorry about the timing.
+> find acc is not an export option
 
-We merged a bulk translation pass on September 8th that filled the missing keys across all locales, including ja-JP. Your PR was open two weeks before that, so this is our fault for not getting to it first.
+`.aac` is legacy ADTS (Audio Data Transport Stream) and almost deprecated. 
+Please just use the new `.m4a` container!
 
-I compared the two sets side by side. Your translations are good, and in several places identical to what we landed. For a few of them, like `trustedDevicesHint`, yours reads more naturally than ours.
-
-I am closing this because the keys are filled now, not because there was anything wrong with it. If you spot places where the current ja-JP reads awkwardly, a PR fixing those would be very welcome, and it would go in without this kind of collision.
 ","netral"
-"113","I would like to point out - if I am reading all this correctly - that Flask-Login's session 'protection' feature is the only thing looking at session id (which is constructed from _get_remote_addr()) and is outdated and of little value since there are many ways a duplicate session id can get generated (user-agent is spoofable, and for any enterprise NAT there will be just a few IP addrs).
+"754","In LosslessCut 3.70.2, right-click a segment, choose **Deselect all segments**, then choose **Select segments by expression**. Enter `segment.index % 2 === 1` for displayed segments 2, 4, 6, …, or `segment.index % 2 === 0` for 1, 3, 5, …. The expression uses a zero-based index and adds to the existing selection, so clear it first. Select **Merge cuts** and export to combine the selected segments.
 
-It certainly doesn't conform to OWASP best practices (since Flask-Login doesn't actually maintain persistent session cache). Flask-Session is a more robust solution for this if your application needs session hijacking etc protection.","netral"
-"24","Took me a moment to find it -> Board, unlocked to edit -> preferences and there last one is ""expand tasks list by default'","netral"
-"40","We cannot take this one, and the reason is worth setting out because the goal
-behind it is reasonable.
-
-The middleware takes the Host or X-Forwarded-Host header from the request and
-writes it into sails.config.custom.baseUrl. Both headers are attacker
-controlled unless a proxy strips them, and baseUrl is what builds the links in
-every outgoing notification. Someone sending one header makes the next
-notification point at their host.
-
-It is also process global rather than per request, so a value set by one
-request applies to every concurrent and following one until the next overwrites
-it. The attacker does not need the victim to do anything except receive a
-notification at the wrong moment.
-
-Separately, the Pro licence binds to the static hostname list in BASE_URL,
-which already accepts several domains comma separated. A base URL derived from
-the request is not read by that check, so an instance would answer on hostnames
-the licence never covered.
-
-Serving several domains is supported: list them in BASE_URL. If there is a case
-that does not cover, open an issue describing it.
-
-Closing this. Thanks for raising it.","negatif"
+[Selection and merge recipe](https://github.com/mifi/lossless-cut/blob/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/recipes.md#L73-L80) · [Expression index](https://github.com/mifi/lossless-cut/blob/2610284b6c9a68db124a7a2ef436464ce41ea1d2/docs/generated/types.md#L59-L65)","netral"
+"511","like qupig said, this is the same as #2907. it was fixed after 3.69.0, so you can try the latest nightly build https://mifi.no/llc/nightly/ or wait for the next release","netral"
+"473","The CI workflows for the current head `bdcdbfc127` are waiting for contributor workflow approval (`action_required`): [Test](https://github.com/mifi/lossless-cut/actions/runs/34507264888). Could a maintainer approve the pending runs when convenient? These runs have not executed their checks yet; I will address any failures once they run.
+","netral"
+"499","like qupig said, losslesscut doesn't re-encode, so mp3 is not possible from an aac track. for aac, choose the ""M4A - Audio for iTunes"" output format (or ""ADTS AAC"" in the full list if you really need .aac)","netral"
+"639","`FILES[N].size` is fixed in 3.69.0","netral"
+"657","create a segment centred on the playhead, with configurable seconds before/after, bindable to a shortcut #3066","netral"
 "5","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1673) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you all sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=1673) before we can accept your contribution.<br/>**0** out of **3** committers have signed the CLA.<br/><br/>:x: root<br/>:x: GabrielTiziano<br/>:x: victorgaudio<br/><hr/>**root** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=1673) it.</sub>","netral"
-"29","Merged, thank you. This is a real gap closed, and wrapping the existing label keys instead of inventing new text for every button was the right call.
+"468","the app has this functionality but only in the nightly build. readme reflects what's in the master branch. once a new release is out it will also reflect what's in that release","netral"
+"109","This would be a great feature. Having to recreate whole boards that include workflows from years, just to move them from one project to another, is not very convenient. ","positif"
+"586","this is the same as #1904, it's the global ""Max Frame Rate"" that causes it, not only the background one. you can turn it off just for losslesscut in nvidia control panel → Manage 3D settings → Program Settings. it's an nvidia/chromium bug so not much i can do, closing","netral"
+"66","Yes you are right see 
+#1754 ","positif"
+"708","Thank you @sabrimete for the implementation! Looking forward to using it.","positif"
+"33","Thanks for this, and for the care that went into it. I am declining it, but I want to give you the actual reasons rather than a one liner.
 
-Three things we did on top rather than sending the PR back to you.
+The blocker is what happens on an existing instance. The migration leaves `due_date_expiration_notified_at` NULL on every row, so on the first sweep after upgrading, every card in the entire history with a past due date qualifies at once. On a server that has been running for a year that is hundreds of webhook deliveries in one go, fired sequentially with no limit. A backfill in the migration would fix that, setting the column for anything already overdue so only future expirations fire.
 
-The tooltip now stays hidden on touch devices. With hover and focus as triggers, tapping a button gives it focus and the tooltip appears over the interface, which is not what anyone wants on a phone.
+Two other things I found while reading it. The query filters on `isDueCompleted: { '!=': true }`, and that column is nullable with no default, so newly created cards have NULL there and `NULL != true` is not true in Postgres. The event would never fire for any card created after the upgrade. And there is no index on `due_date` or on the new column, so the watcher does a full scan of the card table every 60 seconds by default.
 
-We replaced the `switchToView` key. ""Switch to {{view}} view"" with a view name interpolated into it needed `t('common.' + view).toLowerCase()` at the call site, and lowercasing an already translated string goes wrong in German, where nouns are capitalised, and in Turkish, where it turns I into ı. There are now five complete strings, one per view, and no lowercasing.
+Beyond the bugs, we would rather not put a column on `card` for this. It is the busiest table we have, and a per card flag means the event cannot fire again if someone moves a due date into the future. A watermark holding the last swept timestamp would give the same guarantee without touching `card` at all.
 
-And we filled the new keys into all 35 locales rather than just en-US and ru-RU, so the release does not ship a partly translated tooltip layer.
-
-None of that is a criticism of the PR. They were just faster for us to do than to describe.
+If you want to take another run at it along those lines, I will review it properly and faster than this time.
 ","positif"
+"54","Community ships the light version of a feature and Pro the built-out one.
+Labels here, label groups and weighting in Pro. Custom fields here, field
+types and more in Pro. Card priority sits on the Pro side of that line, and
+Pro models it differently, so the column would diverge as well as duplicate.
+
+The two also share an upgrade path, so the schema has to match. A column that
+exists here and not in Pro stops that upgrade rather than being carried along.
+
+Closing this one. Thanks for the work.","positif"
+"532","closing since smart cut solves it for you. the FAQ I linked has moved here btw: https://github.com/mifi/lossless-cut/blob/master/docs/troubleshooting.md#cutting-times-are-not-accurate","netral"
+"476","To be honest, I have no idea what you are talking about. What does ""processing"" you refer to? And ""empty frames""?
+
+Anyway, if you are referring to the ""export"" process, then both the latest version and the previous versions should be very fast, cause LLC does not re-encode but uses `ffmpeg`'s `-c copy` lossless export method.
+
+If you experience any unusually long waits, please describe your situation in detail, provide logs, screen recordings of the operation process, and video samples if necessary.","netral"
+"107","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1823) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you all sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=1823) before we can accept your contribution.<br/>**0** out of **2** committers have signed the CLA.<br/><br/>:x: nirajrajput-ops<br/>:x: Novus Bot<br/><hr/>**Novus Bot** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=1823) it.</sub>","netral"
+"689","The first Cloudflare preview build (`Workers Builds: losslesscut-app`, build `989a1c25`) failed on 23f8e11 after about 45 seconds. The check run has no log text, and the log is only visible in the Cloudflare dashboard, so I can't see the cause yet. The GitHub `Website` workflow builds the same `website/` successfully on this commit, so the difference is probably Cloudflare's build environment (Node or yarn version, or its own install step). I'll push a fix once I have the build log.","netral"
+"562","this should be fixed now that losslesscut ships a newer ffmpeg (7.1 since 3.65.0, now 8.0). let me know if you still see it in the newest version","positif"
+"611","i see you have avoid_negative_ts set to auto. could you try exporting with make_zero (the default) and see if resolve still shows the duplicate frames? losslesscut doesn't touch the frames themselves, so if VLC plays it fine i suspect resolve is having trouble with the timestamps at the start of the file","netral"
+"104","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1819) <br/>All committers have signed the CLA.","netral"
+"741","I built an MCP server that lets AI assistants like Claude use LosslessCut through its HTTP API: https://github.com/bariswha/losslesscut-mcp
+
+It opens files, sets named segments (through a `-proj.llc` project file), runs the allowlisted keyboard actions and exports, waiting for `export-complete` to return the output paths. To find where to cut, it also runs local FFmpeg analysis: contact sheets and frames, scene changes, silence, black parts, loudness and keyframes. It's MIT licensed, runs only against 127.0.0.1, and I tested it with 3.70.2 on Windows.
+
+While building it I ran into a few API gaps. I'm happy to open PRs for them if you'd like:
+- there's no way to read state (open file, duration, segments, playhead);
+- `/api/action` always returns 200, even for unknown actions or ones that throw;
+- main actions return before they finish;
+- `goToTimecodeDirect` parses with the user's timecode format.
+
+It's an independent project, not affiliated with LosslessCut.
+","positif"
+"584","closing since it's tracked in #1027. if you figure out which metadata DJI Studio needs, please post it there","netral"
+"724","two more keyboard action suggestions, collected here (👍 this comment if you want them):
+- go to next / previous edit point: step through every segment start and end in order #2959
+- seek to cursor and play, and pause and return to the cursor #3076
+","netral"
+"607","thanks, glad you like it! 3.68.0 and 3.69.0 both have a newer version of the list library used in the segment list (plus a fix for another flicker issue, #2673). can you check if it still happens in 3.69.0?","positif"
+"715","this is expected: each segment start gets snapped to a keyframe, so gluing many adjacent segments together with merge cuts can give small hiccups at the joins. like you found in your edit, it works fine with one segment per episode. select the chapter segments of an episode and use ""combine selected segments"", then export that one segment. see https://losslesscut.app/docs/troubleshooting#cutting-times-are-not-accurate","netral"
+"663","hi! glad qupig's workaround helps.
+
+closing since it's tracked in #254 (added it there)","netral"
+"497","thanks, tracked in #1908 (capture frame improvements), which already has JPG XL / AVIF on the list","positif"
+"457","The invert button is already there, look at the yin and yang button ☯️ in the lower right corner.
+
+Considering that the main function of this app is to cuts clips losslessly, there are some limitations or overreaches here.
+
+For example, concatting keyframe segments of the same video is usually no problem, but it may still produce some unexpected situations without lossy encoding.
+
+For external track and remux related operations I recommend choosing other professional tools such as `Subler`.","netral"
+"685","Thanks for the update! Handling invalid names before ffmpeg is the better place for this. Glad the original problem is covered by #3121.","positif"
+"676","Same issue here.","negatif"
 "11","That's the auto-logout on inactivity, added in 2.2.0. Sessions end after a period without activity, with a warning shown before the sign-out. You can adjust the timeout or disable it in your user settings.
 
 That also explains the pattern you describe: a session survives overnight if a tab stays active, and ends after a few minutes if it doesn't.
 
 Closing as expected behavior — feel free to reopen if it still happens with the timeout disabled.","netral"
+"707","Thanks, and sorry for the slow reply.
+
+Short version: it isn't an ffmpeg bug. ffmpeg wrote the whole file. It just never ended up under the name LosslessCut asked for. Both exports were in the source folder as hidden files:
+
+```
+.xdp-20190101_000011B-cut-merged-1786116241623.mp4-h4t741
+.xdp-20190101_000011B-cut-merged-1786116636011.mp4-NukuEW
+```
+
+They're complete and play fine (`ffprobe` reports the full 2428 s).
+
+What happens: in the Flatpak, a file opened through the file picker doesn't come with its real path. The app gets a document-portal path for that one file, like `/run/user/1000/doc/daef0e8a/<file>`. That folder looks writable, so `checkDirWriteAccess` passes. But a new file created next to the source is kept as a hidden `.xdp-*` temp file in the real directory and never gets its final name. ffmpeg exits 0, so LosslessCut reports success.
+
+This is basically the restriction you already handle for the Mac App Store build in `useDirectoryAccess.ts`: the app gets access to the file the user picked, not to its folder. The Flathub reviewers suggested the same fix in https://github.com/flathub-infra/flatpak-builder-lint/pull/1100: have the user pick a folder through the file picker. On Linux that goes through the FileChooser portal, which grants access to the whole folder, so writes there land for real.
+
+Concretely: when the input path is under `/run/user/*/doc/` (or `process.env.FLATPAK_ID` is set), `ensureWritableOutDir` and `ensureAccessToSourceDir` could behave as they do in `masMode`. They would show `askForOutDir` / `askForInputDir` instead of trusting the write-access check. That would fix exports and project files for Flatpak users without the package needing access to the whole home directory, which Flathub is reluctant to grant.
+
+Happy to test a build if that helps.
+","positif"
+"638","the speed reset is gone in 3.69.0. closing since the edit point part is tracked in #2959","netral"
+"592","closing since it's tracked in #1942","netral"
+"701","I pinned at the wrong commit.
+I'll test again with the correct one, sorry for the noise.
+
+Update:
+
+The runtime error message is gone.
+LosslessCut can now open a video as usual.","positif"
+"474","Yes, I agree. Closing this, but I made it mostly for future reference","positif"
+"623","thanks for putting this together! I think this is already covered well enough by adding a marker with + and then using Edit segments by expression → ""Center segments around start time"" (like qupig explained in #3066, and the requester was happy with that). I'd rather not add two more settings and a new action for it, so closing. it also conflicts with master now after the zod config refactor","positif"
+"643","closing because of no response. will reopen if you can provide the requested info","netral"
+"70","@dependabot rebase","netral"
+"463","hi! please see https://github.com/mifi/lossless-cut/blob/master/docs/translation.md","netral"
+"576","closing because of no response. try to also export the original iphone file once through losslesscut (without cutting) before merging, so they get the same parameters, see https://github.com/mifi/lossless-cut/blob/master/docs/troubleshooting.md#merge--concat-results-in-corrupt-or-broken-parts","netral"
+"489","Having the same issue - using `nix shell --impure nixpkgs#losslesscut`. Trying to trim YouTube video fetched with `yt-dlp`.","negatif"
+"61","Safe dependency updates are in #1804: `npm audit fix` without `--force` for the root, client, and server, plus `apprise` 1.11.0. Advisories that still need a breaking upgrade stay for a later change.","netral"
+"504","I/O and J/K/L are already the default keys (K = play/pause, L = play/faster, J = slower), and you can remap everything in keyboard shortcuts. the only missing piece is reverse playback, which is #601, so closing this in favor of that","netral"
+"595","the currently playing segment is now highlighted in the segment list when playing selected segments. for pause/resume and next/prev, see my comment above","netral"
+"3","[![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/plankanban/planka?pullRequest=724) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you all sign our [Contributor License Agreement](https://cla-assistant.io/plankanban/planka?pullRequest=724) before we can accept your contribution.<br/>**3** out of **17** committers have signed the CLA.<br/><br/>:white_check_mark: intersecato<br/>:white_check_mark: leroyloren<br/>:white_check_mark: HannesOberreiter<br/>:x: meltyshev<br/>:x: trismu7<br/>:x: IV16SL<br/>:x: bstinsonmhk<br/>:x: pbackz<br/>:x: mattboll<br/>:x: vied12<br/>:x: JeffreyTheTukkr<br/>:x: stxm<br/>:x: blyamur<br/>:x: halkeye<br/>:x: Robson Ventura Rodrigues<br/>:x: ItzAndriss<br/>:x: robsonvnt<br/><hr/>**Robson Ventura Rodrigues** seems not to be a GitHub user. You need a GitHub account to be able to sign the CLA. If you have already a GitHub account, please [add the email address used for this commit to your account](https://help.github.com/articles/why-are-my-commits-linked-to-the-wrong-user/#commits-are-not-linked-to-any-user).<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/plankanban/planka?pullRequest=724) it.</sub>","netral"
+"71","@dependabot rebase","netral"
+"485","I have the same issue.
+
+I found the mousewheel scrolling to move the cursor to be backwards for my habits but I found ""Invert timeline trackpad/wheel direction"" and checked it in the settings. But zooming remains backwards for me.","negatif"
+"487","> why do you need mp4? i thought matroska supports almost anything, or do you have an example file that doesn't work?
+
+While MKV supports almost everything, native players on Apple devices (QuickTime/iOS), web browsers/Discord previews, and video editors like DaVinci Resolve / Premiere Pro require MP4 to work smoothly without extra remuxing steps.
+
+Having LosslessCut honor the selected MP4 container in batch mode would save us an extra conversion step.
+","netral"
+"618","thanks a lot for tracing this down! i went with a more general fix in #3126: escape now releases focus from any input/button/select (outside of dialogs), and enter in the cut time inputs commits and releases focus. that way tab still moves on to the next control like normal. closing in favour of that one, but really appreciate it 🙏","positif"
+"750","I think I have done everthing I could think of or is there still something todo?","netral"
+"558","closing since there's been no reply. if it still happens with full hardware acceleration disabled, feel free to comment and i'll reopen","netral"
+"582","closing since it's a chromium regression, tracked in #2893","netral"
+"614","closing since it's tracked in #89. btw when the current file gets closed after deleting it, the next file in the batch list is selected, so you can just press <kbd>SHIFT</kbd>+<kbd>ENTER</kbd> to open it","netral"
+"694","@mifi 
+I used Claude Opus 5.5 (High), and the process took a 3/4 hours. I’ve reviewed the results thoroughly and haven’t spotted any issues so far. I hope more people will be willing to help review it and catch any potential bugs or inconsistencies.","positif"
+"612","sorry for the late reply. redo is <kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+<kbd>Z</kbd> by default. <kbd>CTRL</kbd>+<kbd>Y</kbd> and redo in the Edit menu don't work for segments, only in text fields. could that be why the title didn't come back? if it still happens with <kbd>CTRL</kbd>+<kbd>SHIFT</kbd>+<kbd>Z</kbd> in 3.69.0, please let me know","netral"
+"549","frame number stuff is done now (frame count shows next to the timecode). the only thing left is the undo history log, so closing in favour of #694","netral"
+"747","Still broken on the current stable snap.
+
+Kubuntu 26.04.1, KDE Wayland, kernel 7.0.0-43-generic. 
+Snap 3.70.1 revision 145 (base core20, gnome-3-28-1804, Mesa 20.0.8). 
+GPU is an AMD Radeon 880M (Strix, PCI 1002:150e). 
+Host Mesa is 26.0.8 and other GL apps work.
+
+`losslesscut` from the menu never opens a window:
+
+```
+MESA-LOADER: failed to open radeonsi (search paths /snap/losslesscut/145/gnome-platform/usr/lib/x86_64-linux-gnu/dri)
+failed to load driver: radeonsi
+MESA-LOADER: failed to open kms_swrast (same path)
+failed to load driver: kms_swrast
+MESA-LOADER: failed to open swrast (same path)
+failed to load swrast driver
+ANGLE Display::initialize error 12289: Failed to get system egl display
+Initialization of all (2) EGL display types failed.
+GLDisplayEGL::Initialize failed.
+```
+
+`env -u WAYLAND_DISPLAY -u XDG_SESSION_TYPE losslesscut` does open a window on XWayland. 
+radeonsi and swrast still fail, the GPU process exits, and Chromium restarts it with `--use-gl=disabled`.
+
+The dri drivers are mounted, and libLLVM-10.so.1, libglapi.so.0, and libdrm_amdgpu.so.1 are in the gnome platform. 
+
+This is the core20 snap from the #3026 revert, not the missing-library core22 mix in #3002.
+
+The 3.70.2 GitHub AppImage, started with `--no-sandbox`, opens and gets through its ffmpeg startup check without those Mesa errors. I'm using that instead.","negatif"
+"47","We are not taking this one. Filtering by a label belongs in the filter bar,
+where every other filter lives and where the current state is visible. A
+second way in that is only reachable by hovering the right few pixels of a
+card makes the feature harder to describe, not easier to use.
+
+Closing this. Thanks for the work.","negatif"
+"570","closing because of no response. remuxing the fragmented files to normal mp4/mkv first is the best suggestion i have, see https://github.com/mifi/lossless-cut/blob/master/docs/troubleshooting.md#very-large-files-progress-stuck-forever - will reopen if it's still a problem","netral"
+"740","Thanks for the quick feedback.
+
+> A small way to standardize on .jpeg would be to use dataUri.type === 'image/jpeg' ? 'jpeg' : mime.extension(dataUri.type) in the HTML path. Using the returned MIME type preserves the PNG suffix if canvas falls back to PNG. It also leaves FFmpeg’s existing single-frame and range filenames intact.
+
+This is what I've done in my local version.
+The workaround is also good, it gives consistent colors and consistent extensions (colors differ slightly in saturation between html video tag and ffmpeg backends in my tests).
+
+Do you think it is worth a PR to avoid the surprising inconsistent extensions in future versions?
+","positif"
+"553","closing since there's been no reply. if it still happens with smart cut turned off, feel free to comment with more info and i'll reopen","netral"
+"466","Closing: per docs/translation.md, translations should be submitted via Weblate (https://hosted.weblate.org/projects/losslesscut/losslesscut/), not as a direct PR.","netral"
+"79","Fixed in 2.3.0 (dcf8a6d7): new cards take the active member and label filters.","netral"
+"14","Thanks for putting this together, and for basing it on the existing Docker backup flow. The work is solid and the RBAC scoping is done properly.
+
+We're not going to merge it, and the reason has nothing to do with the implementation. Backups are the operator's responsibility and we intend to keep it that way. The moment a backup CronJob ships as part of the chart, we own it: every silent failure, every misconfigured S3 endpoint, every restore that turns out to be empty becomes our problem, and operators will reasonably assume their data is safe because we shipped the mechanism. That is a guarantee we cannot make across every environment PLANKA runs in.
+
+The Docker script is an example of an approach, not a managed feature. The chart should stay in the same category.
+
+Please keep your fork public. If you want, we can link it from the docs as a community example, clearly marked as unsupported — that way people looking for exactly this can find it, without us owning the guarantee.","positif"
+"6","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1762) <br/>All committers have signed the CLA.","netral"
+"540","you mean an option inside settings that when enabled will **always** keyframe seek with the mousewheel? that sounds a bit niche. why isn't the modifier key good enough?","negatif"
+"534","closing since this is an ffmpeg issue like I found above, so not much I can do about it","netral"
+"617","file associations are done now: windows (store version), macOS, and linux AppImage/snap (#3124, will be in the next release). flatpak is maintained separately and already has them. closing","netral"
+"49","We are not taking this one. Two columns and a panel for a field that, judging
+by the screenshot, is a block of text sitting above the lists and pushing the
+board down. A board that needs explaining usually needs a card that explains
+it.
+
+Closing this. Thanks for the work.","netral"
+"709","thanks! same bug as #3174 (windows only, ffmpeg log format) — fixed, will be in the next release","positif"
+"686","> shortcuts only work when nothing is focused ... esc (discards what you typed), then ctrl+n should work?
+
+Yes, after ""esc"" key, the keyboard shortcut to create new segment WORKS. But i wanted it to work every time incl. when i am in a input area for the segment start/end time (since that is what would be practical). But I assume this is impossible to achieve or too much effort would be needed.","netral"
+"765","```suggestion
+  const invalidOutputFilePath = isExecaError(err) ? getInvalidOutputPath(getStdioString(err.stderr)) : undefined;
+  // These Windows restrictions don't apply to POSIX file names
+  const invalidChars = isWindows && invalidOutputFilePath ? getInvalidFileNameChars(invalidOutputFilePath) : undefined;
+```","netral"
+"670","closing since slrslr got the same result with plain ffmpeg concat above, so it needs to be fixed in ffmpeg.
+
+losslesscut comes with a much newer ffmpeg now, so it's worth trying the latest version","netral"
+"752","> Have you tried using the ""Label segment"" feature (right click the segment) and the `SEG_LABEL` variable?
+> 
+> <img alt=""image"" width=""217"" height=""217"" src=""https://private-user-images.githubusercontent.com/56494641/715424976-73a02099-238c-422f-ae0a-c6a3dc172a23.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTU0NDU2MjMsIm5iZiI6MTc5NTQ0NTMyMywicGF0aCI6Ii81NjQ5NDY0MS83MTU0MjQ5NzYtNzNhMDIwOTktMjM4Yy00MjJmLWFlMGEtYzZhM2RjMTcyYTIzLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjExMjMlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMTIzVDE0NDg0M1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTQzM2EyZGI1ZTNhMjEzYjU0Y2Y4ODFiMzQ1N2Y4ZDE4MzY5M2RhY2M5YWVjZTUzYjkwMTdmZGRkOTA1ZWM1MWQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT1pbWFnZSUyRnBuZyJ9.cQNHpCkCzWnKrCPdwcm-Tesunx0wcOFr698sMz6m4nw"">
+
+Oh that works great!  Sorry I really thought I looked for the functionality but I missed that!!   I will close this!","positif"
+"87","Addressed in 2.3.0 (67cd4534): the chart has `defaultBaseUrl` (default `http://localhost:3000`) and a `baseUrl` override.","netral"
 "96","Thanks for the report, and your steps were correct. This is a bug in the upgrade script: since 2.2.0, `db:upgrade` fails on v1 databases. A fix is on the way.
 
 The failed run rolled back, so your v1 tables should be unchanged. Please make sure you have a current backup before retrying.
@@ -746,114 +497,39 @@ Until the fix is released, you can upgrade through 2.1.1:
    ```
 3. Set the image back to `ghcr.io/plankanban/planka:latest` and start PLANKA as usual. The remaining migrations run on startup.
 ","positif"
-"44","Community ships the light version of a feature and Pro the built-out one.
-Labels here, label groups and weighting in Pro. Custom fields here, field
-types and more in Pro. Public boards are on the Pro side and shipped in 2.5.0.
+"632","closing since it's tracked in #1422","netral"
+"613","closing since it's tracked in #483","netral"
+"505","you can turn off ""Ask about what to do when opening a new file when another file is already open"" in settings (need to enable advanced settings first). then it will just open the new file directly. you can turn it back on anytime","netral"
+"681","in cut+merge mode `SEG_LABEL` is a list of all the segments’ labels, so you can filter out the empty ones: `${SEG_LABEL.filter(label => label).join(',')}` (see https://github.com/mifi/lossless-cut/blob/master/docs/file-name-template.md)","netral"
+"653","you can turn off Settings → ""Show informational in-app notifications"" to skip that dialog. closing since a non-blocking capture notification is tracked in #1908","netral"
+"665","closing since it's tracked in #126 (see ""Audio samples problem"" there)","netral"
+"602","thanks a lot for this, really appreciate the effort! since then the file name sanitizer got fixed (it didn't replace `:`), and #3121 now always falls back to sanitized file names when the name is invalid, before running ffmpeg. so this message would practically never show up anymore. closing as superseded","positif"
+"729","thanks! i added it to the preview tracks/channels list in #256 (https://github.com/mifi/lossless-cut/issues/256#issuecomment-615834864), together with #2314, so closing this one.","positif"
+"530","closing as duplicate of #2247","netral"
+"574","closing because of no response. HEVC playback on linux needs working hardware decoding in chromium, otherwise it falls back to the slower ffmpeg-assisted playback, see https://github.com/mifi/lossless-cut/blob/master/docs/troubleshooting.md#linux-specific-issues - the export is not affected though","netral"
+"726","thanks! i'm collecting keyboard action ideas in #254 so they can be voted on, i added this one there. closing this to keep the list in one place.","positif"
+"546","closing since I haven't heard back. I looked into it: the long name came from the old ""portable"" windows build (`LosslessCut-win.exe`), which was a wrapper that got its file description from package.json. that build was removed in 2022, and the current 7z/ms store builds use ""LosslessCut"" as the name. if you still see it with the latest version, let me know and I'll reopen (you may need to remove the old `LosslessCut-win.exe` entry from the ""open with"" list)","netral"
+"684","arm64 appx is now submitted to the store together with x64 for 3.70.1. will close once it’s live and the store lists arm64","positif"
+"122","I checked the current grouping selector with synthetic managed projects. With one manager, a project with an owner entry appeared under **My Own**, and a project without an owner entry appeared under **Team**. The selector uses that owner entry to choose the group. It doesn't count board members.
 
-The two also share an upgrade path, so the schema has to match. A column that
-exists here and not in Pro stops that upgrade rather than being carried along.
-
-Closing this one. Thanks for the work.","netral"
-"31","Thanks for building this, and sorry for the slow reply.
-
-PLANKA already remembers which view a board was last put into, so this overlaps with what is there. We keep it in `sessionStorage` rather than in the database, and that difference is deliberate: with two windows open on the same board, one as a grid and one as a list, a setting stored per user makes each window change under the other's hands. `sessionStorage` keeps them independent. The stored choice also carries the context it was picked in, so a view chosen in the archive does not follow the board when you open it normally.
-
-There is a second reason the column would be a problem regardless. A column that exists in Community and not in Pro breaks the upgrade path between the two, so every new column here costs work on the other side.
-
-Closing this, but the instinct was right and the feature is there.
-","positif"
-"72","@dependabot rebase","netral"
-"43","Community ships the light version of a feature and Pro the built-out one.
-Labels here, label groups and weighting in Pro. Custom fields here, field
-types and more in Pro. Community has editor and viewer. Roles and permissions
-past that are Pro.
-
-The two also share an upgrade path, so the schema has to match. A column that
-exists here and not in Pro stops that upgrade rather than being carried along.
-
-Closing this one. Thanks for the work.","netral"
-"28","Merged, thank you. Good feature and carefully done.
-
-The server side is what sold it. `NOT EXISTS` is the right way to express this, the values are parameterised, and filtering the incoming ids against the labels that actually exist on the board means a caller cannot probe with arbitrary ids. Adding the Swagger parameter and an integration test alongside it made this straightforward to review.
-
-Two conflicts had to be resolved on merge, both from work that landed while this was open. In the endless list query, master had gained an `ORDER BY` so the cursor and the limit agree; your exclusion clause belongs in the `WHERE` part, so it went before it rather than after. And the label item had picked up a tooltip, which is now applied on top of your restructured version.
-","positif"
-"13","Answering this for anyone who finds this issue later.
-
-Guests in PLANKA Pro are accounts with a guest role. They authenticate exactly like any other user, OIDC included — there is no separate link-based guest access without an account.
-
-What a guest can do is a separate question from how they log in. A guest starts with no access at all. Once added to a board, they see either all cards or only the ones assigned to them, depending on the board configuration. They cannot edit cards, but they can comment where that is enabled. Attachments, task lists and custom fields can be hidden from guests, and guests do not see other board members unless guest visibility is enabled for that board, in which case they only see other guests. With the corresponding permission they can create cards in the Inbox; once a card is moved into a list, commenting is the only thing left to them.
-
-Turning an existing user into a guest is a role change, either in the admin panel or through the role mapping in your OIDC provider. The account, the OIDC identity, board access and all existing data and assignments stay as they are. Nobody has to be deleted and re-invited.
-
-Community to Pro runs on the same database. The upgrade guide is available in the Customer Center once you hold a license.
-
-And yes, your reading of the licensing is correct: one user license includes up to five guests.
+There’s also a distinction worth keeping in the docs: when making a shared project private, the server checks for other project managers and rejects the change if any remain. So “Make Project Private removes all other users” would be misleading. I'd describe My Own and Team in terms of private versus shared projects, and document board membership separately. I tested the selector and traced the server check without changing a live project's privacy.
 ","netral"
-"106","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1822) <br/>All committers have signed the CLA.","netral"
-"61","Safe dependency updates are in #1804: `npm audit fix` without `--force` for the root, client, and server, plus `apprise` 1.11.0. Advisories that still need a breaking upgrade stay for a later change.","netral"
-"26","Merged, thank you.
+"9","We don't follow the SemVer spec and never have. MAJOR.MINOR.PATCH is a number format here, not a contract. Features coming in and features going out are both a minor bump, consistently since day one. We're cutting a release in PLANKA Pro right now: 150 additions, 2.4.4 to 2.5.0.
 
-The check is the right one, including the `keyCode === 229` fallback, and you applied it consistently across all seven input sites instead of just the one that bit you. The acceptance test is appreciated too.
+So there is nothing to withdraw. 2.2.0 and 2.2.1 stay.
 
-This matters more than it might look. We recently filled in the missing translations for Japanese, Korean and Chinese, so we expect more people typing with an IME, and a swallowed Enter mid composition is a miserable first impression.
-","positif"
-"87","Addressed in 2.3.0 (67cd4534): the chart has `defaultBaseUrl` (default `http://localhost:3000`) and a `baseUrl` override.","netral"
-"95","This should not have been posted here. [SECURITY.md](https://github.com/plankanban/planka/blob/master/SECURITY.md) is explicit: report security issues to security@planka.group, and do not create public issues for them.
+The ""Open Source"" wording in the nav divider was an oversight and will be fixed.","netral"
+"591","closing because of no response. will reopen if you can provide the requested info","netral"
+"496","Probably duplicate of #2907","netral"
+"65","HI.
+PLANKA Community does not have SSO support anymore ","negatif"
+"598","you can now open a `VIDEO_TS` folder and it will load the VOB files, which you can then merge. ISO is not supported","netral"
+"101","Thank you @halokaya67 this made it work for me. Is there a reason why you removed the `--prod` parameter from the `ExecStart` line? because its basically already set with the `Environment=NODE_ENV=production` line?","positif"
+"38","This one is not reviewable in its current state. The diff is 1083 files for
+330 added and 3 removed lines, so almost all of it is files with no content
+change, most likely from a rebase or a permissions change rather than from
+anything you wrote.
 
-Your proof of concept also doesn't work as written: Apprise rejects `http://` URLs, so no request is made. Responses are never returned to the user either.
-
-Notification services reaching internal hosts is intended, since self-hosted instances use them to reach internal services. Operators control outgoing HTTP with `OUTGOING_BLOCKED_IPS`, `OUTGOING_ALLOWED_IPS` and `OUTGOING_ALLOWED_HOSTS`, and the usable services with `APPRISE_ALLOWED_SCHEMAS`.
-
-Closing. Use the documented channel next time.","negatif"
-"84","Fixed in 2.3.0 (76607f2b): the `db:` scripts and the app now read `DATABASE_URL`, the password placeholder and the `__FILE` variants through the same code.","netral"
-"100","Same issue here on 2.3.x (installed via the Proxmox community script, unit runs `node app.js --prod`). Like @SeDi343, switching to `node app.js` with `Environment=NODE_ENV=production` did not fix it for me either.
-
-What fixed it was setting `HOME` in the unit:
-
-```ini
-[Service]
-WorkingDirectory=/opt/planka
-Environment=NODE_ENV=production
-Environment=HOME=/root
-ExecStart=/usr/bin/node app.js
-Restart=always
-```
-
-A few observations that point at the environment rather than the start flags:
-
-- `.sailsrc` is intact, and `require('sails/accessible/rc')('sails').paths` returns `{ public: 'public' }` when run from a shell.
-- Running `node app.js` by hand from a root shell in `/opt/planka` starts fine and serves HTTP 200.
-- Under systemd, Sails falls back to the default `.tmp/public`, and the session hook loads even though `.sailsrc` disables it, so `.sailsrc` seems to be ignored entirely.
-- Adding `HOME` was the only change between the failing and the working service. This would also explain why `npm start --production` works, since npm brings a fuller environment.
-
-If the service runs as a dedicated user, setting `User=` (which makes systemd set `HOME`) should probably have the same effect.","netral"
-"97","Thanks for the report. This comes from npm rather than from PLANKA 2.3: npm 12 rejects the abbreviated `--prod` flag. Docker installs are not affected.
-
-`npm start --production` does work, but it still runs through `nodemon`, a file watcher meant for development, and npm has deprecated that option. For a service, this is the better replacement:
-
-```
-ExecStart=/usr/bin/node app.js --prod
-Environment=NODE_ENV=production
-```
-
-Then run `systemctl daemon-reload` and `systemctl restart planka`. If you run PLANKA by hand, use `npm run start:prod`.
-
-The documentation has been updated: https://docs.planka.cloud/docs/configuration/run-as-a-service
-","netral"
-"37","A correction, because the label above is wrong and cannot be changed: this shows as merged, and it is not. Nothing from this PR is on master.
-
-What happened is that #1236, which we did merge, was branched off this one. A later commit on that branch removed the custom fields change from it again, so #1236 shipped only the ""No member"" filter. This PR's head commit stayed in that branch's history though, and merging #1236 made it reachable from master, which is all GitHub looks at before calling a PR merged. Once it has done that it will not let the state be reopened or corrected, so the badge stays wrong. This comment is the record instead.
-
-On the change itself, we are not taking it in this form. The feature is wanted, #1155 is a real gap, so the reasons are worth writing out.
-
-Groups and fields are addressed by name. Names are not unique, and `_.keyBy` silently keeps the last match, so a board with two groups sharing a name writes into whichever came second. Ids do not have that problem.
-
-A name that does not resolve is skipped with a bare `return`. A caller who mistypes a field name gets a created card, a 200, and no value, with nothing saying what was dropped.
-
-Values are written with `CustomFieldValue.create` directly instead of through `sails.helpers.customFieldValues.createOrUpdateOne`. That helper broadcasts to the board and carries the rest of the flow, so as written the values do not reach connected clients until something forces a refetch.
-
-`customFields` is declared `type: 'ref'`, which accepts anything, and `String(content)` turns an object into `[object Object]` rather than rejecting it.
-
-A version that addresses fields by id, goes through the helper, and reports what it could not resolve is something we would take. Open it as a new PR and it will not carry this one's broken state.
-","netral"
+Could you rebase it on current master and force push? Then the actual change
+becomes visible and we can look at it properly.","netral"
+"112","[![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/plankanban/planka?pullRequest=1825) <br/>All committers have signed the CLA.","netral"

@@ -102,14 +102,59 @@
                 <span class="badge" style="margin-left: 0.5rem;">{{ validation_info.method }}</span>
             </div>
             <div style="font-size: 0.85rem; color: var(--text-muted);">
-                {% if validation_info.is_validated and validation_info.validation %}
-                    Akurasi: <strong>{{ validation_info.validation.accuracy }}</strong> |
-                    Macro-F1: <strong>{{ validation_info.validation.macro_f1 }}</strong>
+                {% if validation_info.is_validated and validation_info.validation and validation_info.validation.accuracy is not none %}
+                    Akurasi: <strong>{{ "%.2f"|format(validation_info.validation.accuracy * 100) }}%</strong> |
+                    Macro-F1: <strong>{{ "%.2f"|format(validation_info.validation.macro_f1 * 100) }}%</strong>
+                    {% if validation_info.validation.n_eval %}
+                    <span>({{ validation_info.validation.n_eval }} sampel uji dari {{ validation_info.validation.n_samples }})</span>
+                    {% elif validation_info.validation.n_samples %}
+                    <span>({{ validation_info.validation.n_samples }} sampel)</span>
+                    {% endif %}
                 {% else %}
                     <span style="color: #d97706; font-style: italic;">Sentimen belum divalidasi dengan label manual.</span>
                 {% endif %}
             </div>
         </div>
+        {% if validation_info.is_validated and validation_info.validation and validation_info.validation.confusion_matrix %}
+        <details style="margin-top: 0.75rem; font-size: 0.8rem; color: var(--text-muted);">
+            <summary style="cursor: pointer; font-weight: 600;">Lihat matriks konfusi &amp; perbandingan metode</summary>
+            <div style="margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start;">
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 0.35rem; color: var(--text-color);">
+                        Matriks Konfusi ({{ validation_info.method }})
+                    </div>
+                    {% set cm_labels = validation_info.validation.labels_order or ['positif', 'netral', 'negatif'] %}
+                    <table style="border-collapse: collapse; font-size: 0.78rem; background: #fff;">
+                        <thead>
+                            <tr style="background: #f1f5f9;">
+                                <th style="padding: 0.35rem 0.5rem; border: 1px solid var(--border-color);">Aktual \ Prediksi</th>
+                                {% for lbl in cm_labels %}
+                                <th style="padding: 0.35rem 0.5rem; border: 1px solid var(--border-color);">{{ lbl }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in validation_info.validation.confusion_matrix %}
+                            <tr>
+                                <th style="padding: 0.35rem 0.5rem; border: 1px solid var(--border-color); background: #f8fafc; text-align: left;">{{ cm_labels[loop.index0] }}</th>
+                                {% for val in row %}
+                                <td style="padding: 0.35rem 0.5rem; border: 1px solid var(--border-color); text-align: center;">{{ val }}</td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if validation_info.validation.vader and validation_info.validation.classifier %}
+                <div>
+                    <div style="font-weight: 600; margin-bottom: 0.35rem; color: var(--text-color);">Ringkasan Perbandingan</div>
+                    <div>VADER ({{ validation_info.validation.n_samples }} sampel): Akurasi <strong>{{ "%.2f"|format(validation_info.validation.vader.accuracy * 100) }}%</strong>, Macro-F1 <strong>{{ "%.2f"|format(validation_info.validation.vader.macro_f1 * 100) }}%</strong></div>
+                    <div>Classifier ({{ validation_info.validation.classifier.n_eval or '-' }} hold-out): Akurasi <strong>{{ "%.2f"|format(validation_info.validation.classifier.accuracy * 100) }}%</strong>, Macro-F1 <strong>{{ "%.2f"|format(validation_info.validation.classifier.macro_f1 * 100) }}%</strong></div>
+                </div>
+                {% endif %}
+            </div>
+        </details>
+        {% endif %}
     </div>
 
     <!-- Tren Bulanan & 15 Kata Terpopuler -->

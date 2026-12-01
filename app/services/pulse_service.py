@@ -36,11 +36,13 @@ def _extract_top_words(conn, repo_id: int, label: str, limit: int = 15) -> list[
 
 def _get_validation_info() -> dict[str, Any]:
     """Membaca berkas evaluasi validasi sentimen dan metode aktif."""
-    method_name = "VADER (Leksikon Khusus)"
+    method_key = "vader"
+    has_method_file = False
     if SENTIMENT_METHOD_PATH.exists():
         try:
             with open(SENTIMENT_METHOD_PATH, "r", encoding="utf-8") as f:
-                method_name = json.load(f).get("method", method_name)
+                method_key = str(json.load(f).get("method", "vader"))
+                has_method_file = True
         except (json.JSONDecodeError, OSError) as err:
             logger.debug("Gagal membaca konfigurasi metode sentimen: %s", err)
 
@@ -48,12 +50,40 @@ def _get_validation_info() -> dict[str, Any]:
     if VALIDATION_JSON_PATH.exists():
         try:
             with open(VALIDATION_JSON_PATH, "r", encoding="utf-8") as f:
-                validation_data = json.load(f)
+                raw = json.load(f)
+                if isinstance(raw, dict) and raw.get("validated", True):
+                    if not has_method_file and raw.get("active_method"):
+                        method_key = str(raw["active_method"])
+
+                    active_metrics = None
+                    if method_key == "classifier" and isinstance(raw.get("classifier"), dict):
+                        active_metrics = raw["classifier"]
+                    elif isinstance(raw.get("vader"), dict):
+                        active_metrics = raw["vader"]
+
+                    if active_metrics is not None:
+                        validation_data = {
+                            **raw,
+                            "accuracy": active_metrics.get("accuracy"),
+                            "macro_f1": active_metrics.get("macro_f1"),
+                            "confusion_matrix": active_metrics.get("confusion_matrix"),
+                            "labels_order": active_metrics.get("labels_order"),
+                            "n_eval": active_metrics.get("n_eval"),
+                        }
+                    elif "accuracy" in raw and "macro_f1" in raw:
+                        validation_data = raw
         except (json.JSONDecodeError, OSError) as err:
             logger.debug("Gagal membaca berkas evaluasi validasi: %s", err)
 
+    method_labels = {
+        "vader": "VADER (Leksikon Khusus)",
+        "classifier": "TF-IDF + Logistic Regression",
+    }
+    method_name = method_labels.get(method_key, method_key)
+
     return {
         "method": method_name,
+        "method_key": method_key,
         "is_validated": validation_data is not None,
         "validation": validation_data,
     }

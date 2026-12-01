@@ -135,6 +135,35 @@ def test_validate_sentiment_missing_and_existing(tmp_path: Path) -> None:
     assert out_json.exists()
 
 
+def test_validate_sentiment_trains_classifier_when_enough_labels(tmp_path: Path, monkeypatch) -> None:
+    """Memastikan validate_sentiment melatih classifier otomatis saat label >= 150."""
+    labels_csv = tmp_path / "labels_150.csv"
+    out_json = tmp_path / "validation_150.json"
+    custom_method_path = tmp_path / "sentiment_method.json"
+    custom_model_path = tmp_path / "sentiment_classifier.joblib"
+
+    monkeypatch.setattr("app.sentiment.classifier.SENTIMENT_METHOD_PATH", custom_method_path)
+    monkeypatch.setattr("app.sentiment.classifier.SENTIMENT_MODEL_PATH", custom_model_path)
+    monkeypatch.setattr("app.sentiment.validator.SENTIMENT_MODEL_PATH", custom_model_path)
+
+    texts = (
+        ["good feature nice improvement" for _ in range(50)] +
+        ["build status documentation release note" for _ in range(50)] +
+        ["broken crash regression failure error" for _ in range(50)]
+    )
+    labels = ["positif"] * 50 + ["netral"] * 50 + ["negatif"] * 50
+    pd.DataFrame({"comment_id": range(150), "text": texts, "label": labels}).to_csv(labels_csv, index=False)
+
+    res = validate_sentiment(labels_path=labels_csv, output_path=out_json)
+    assert res["validated"] is True
+    assert res["n_samples"] == 150
+    assert res["classifier"] is not None
+    assert "accuracy" in res["classifier"]
+    assert "macro_f1" in res["classifier"]
+    assert res["classifier"]["n_eval"] == 30
+    assert custom_method_path.exists()
+
+
 def test_sentiment_index_calculation() -> None:
     """Memastikan rumus indeks sentimen (pos - neg) / total berada pada rentang -1.0 hingga +1.0."""
     assert calculate_sentiment_index(n_positive=10, n_negative=0, n_comments=10) == 1.0

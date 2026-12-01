@@ -100,3 +100,61 @@ def test_pulse_top_words_and_validation(temp_db_path: Path) -> None:
     assert "awesome" in top_pos
     assert top_pos["awesome"] == 3
     assert "the" not in top_pos  # Stopword tersaring
+
+
+def test_pulse_validation_card_renders_nested_metrics(
+    client: FlaskClient, temp_db_path: Path, tmp_path: Path, monkeypatch
+) -> None:
+    """Memastikan kartu validasi di /repositori menampilkan akurasi & macro-F1 dari struktur nested JSON."""
+    today_str = datetime.now().date().strftime("%Y-%m-%d")
+    with connection.transaction(temp_db_path) as conn:
+        r = repos_repo.add_repo(conn, "org/val-repo", kind="monitor")
+        conn.execute(
+            "INSERT INTO comments (repo_id, kind, comment_id, issue_number, is_pr, labels, body, created_at, sentiment_label) "
+            "VALUES (?, 'issue_comment', 301, 1, 0, '[]', 'nice feature', ?, 'positif')",
+            (r, today_str),
+        )
+
+    val_path = tmp_path / "sentiment_validation.json"
+    method_path = tmp_path / "sentiment_method.json"
+    val_payload = {
+        "validated": True,
+        "n_samples": 200,
+        "active_method": "classifier",
+        "vader": {
+            "accuracy": 0.505,
+            "macro_f1": 0.4492,
+            "confusion_matrix": [[39, 4, 5], [59, 55, 20], [8, 3, 7]],
+            "labels_order": ["positif", "netral", "negatif"],
+        },
+        "classifier": {
+            "accuracy": 0.675,
+            "macro_f1": 0.5887,
+            "confusion_matrix": [[7, 2, 0], [4, 18, 5], [2, 0, 2]],
+            "labels_order": ["positif", "netral", "negatif"],
+            "n_eval": 40,
+            "eval_split": "holdout_20",
+        },
+    }
+    val_path.write_text(json.dumps(val_payload), encoding="utf-8")
+    method_path.write_text(json.dumps({"method": "classifier"}), encoding="utf-8")
+
+    monkeypatch.setattr(pulse_service, "VALIDATION_JSON_PATH", val_path)
+    monkeypatch.setattr(pulse_service, "SENTIMENT_METHOD_PATH", method_path)
+
+    res = client.get(f"/repositori?repo={r}")
+    assert res.status_code == 200
+    html = res.get_data(as_text=True)
+    assert "TF-IDF + Logistic Regression" in html
+    assert "67.50%" in html
+    assert "58.87%" in html
+    assert "40 sampel uji dari 200" in html
+    assert "Matriks Konfusi" in html
+
+    # Jika metode aktif kembali ke VADER, tampilkan metrik VADER
+    method_path.write_text(json.dumps({"method": "vader"}), encoding="utf-8")
+    res_vader = client.get(f"/repositori?repo={r}")
+    html_vader = res_vader.get_data(as_text=True)
+    assert "VADER (Leksikon Khusus)" in html_vader
+    assert "50.50%" in html_vader
+    assert "44.92%" in html_vader

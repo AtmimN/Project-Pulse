@@ -1,24 +1,29 @@
 comment_id,text,label
-76,I see this has now been fixed on `master` in `ad532605` and #1779 has been closed. I'm closing this PR as superseded. Thanks!,
-128,"In many cases, users' preferences and workflow that are too niche are over-designed for the App, adding unnecessary complexity. And over-design may create obstacles for other users.
+594,"closing because of no response. like i said above, <kbd>d</kbd> after export (with ""Trash original source file"" checked) does this",
+78,"Fixed in 2.3.0 (dcf8a6d7): a card created while a filter is active now gets the filtered members and labels, so it stays visible.",
+745,"I put together a working version of the visual crop control discussed after #2846, and some sample files for the container crop described in the opening post.
 
-Usually you should first think of ways to improve your workflow. For example, you can export in batches or process it again after exporting.
+**Visual crop for H.264 and HEVC.** The patch adds “Select crop on frame” to the existing track Crop tab. Drag over the part you want to keep, optionally lock the source aspect ratio, then apply and export. You can still fine-tune the four margins in pixels. The preview accounts for padding already hidden by the codec. For example, cropping just the sides of a 320 × 180 picture stored in a 320 × 192 H.264 frame should keep the bottom 12 lines hidden.
 
-This tool is mainly used to losslessly edit out the clips that need to be retained, rather than precisely trimming and merging different parts. Because the latter is prone to unexpected results without recoding.
+I tested the normal workflow, including reopening the track settings and exporting. On the attached Big Buck Bunny clip, locking the 16:9 ratio gave a 256 × 144 export. All 72 decoded frames matched the selected source pixels, and all 142 AAC packets matched by SHA-256. The patch reuses the existing export path and bundled FFmpeg tools.
 
-If you need a tool and user interaction that perfectly fits your workflow, I recommend that you make code-level changes yourself to make it exactly as you expect.",
-271,"closing since it's tracked in #1027. if you figure out which metadata DJI Studio needs, please post it there",
-169,"Have you read the extensive [documentations](https://github.com/mifi/lossless-cut/blob/master/docs/index.md) carefully written by the author?
+**AV1 in MKV and WebM.** I tested an off-center 192 × 108 rectangle at (80, 48) in a 320 × 180 source. Given `AV_PKT_DATA_FRAME_CROPPING`, FFmpeg 9.0.2’s Matroska muxer writes the four `PixelCrop*` values. Its MP4 muxer writes a `clap` box from the same data. This part is a separate libavformat example. To connect it to the app, the remaining question is how to pass a newly selected rectangle to the bundled FFmpeg command line during stream copy.
 
-In any normal workflow, using the <kbd>i</kbd>, <kbd>o</kbd> and seek shortcuts is already very fast. If you need to do it in batches, you can just add markers through <kbd>+</kbd>, and then batch edit segments by expression. You can even do more bulk operations and exports via external scripts and [APIs](https://github.com/mifi/lossless-cut/blob/master/docs/api.md).
+| Container and streams | mpv 0.42 on macOS | Local HTML video in Electron 45 / Chromium 156 on macOS |
+| --- | --- | --- |
+| MKV, AV1 + Opus | Displays the requested crop | Displays the full frame |
+| WebM, AV1 + Opus | Displays the requested crop | Displays the full frame |
+| MP4, H.264 + AAC, clean aperture | Displays the full frame | Displays the full frame |
 
-For the requirements in your example you only need:
-- Add markers use <kbd>+</kbd> shortcut key
-- Right click and select [`Edit segments by expression`](https://github.com/mifi/lossless-cut/blob/master/docs/expressions.md#edit-segments-by-expression)
-- Convert markers to segments via expression:
-```js
-{ ...(segment.end == null && { start: segment.start - 15, end: segment.start + 15 }) }
-```",
-178,"> 21\. Alternatively you can just run the app with the built in and officially supported option `--disable-networking`
+Apple Core Media read the correct MP4 aperture, including its offset. For all three pairs, every encoded video and audio packet matched its source by SHA-256. PTS, DTS and packet durations also matched.
 
-Nobody will click this button on purpose, and nobody needs it. That does not belong in this app. What is actually the reason you added this button? Nobody will look any further at this webpage if they don't have the same opinion. And if they do, they have all that same info. Your webpage does not give any news to them. So you are just annoying everyone with this intrusive behavior. ",
+The ZIP includes the application patch, three before/after pairs, source code and a verification script. The clips are three seconds from *Big Buck Bunny*, © 2008 Blender Foundation / www.bigbuckbunny.org, excerpted and cropped under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
+Would you be interested in reviewing the visual control on its own first, with AV1/container export tracked separately here?
+
+[losslesscut-visual-crop-and-samples.zip](https://github.com/user-attachments/files/35111259/losslesscut-visual-crop-and-samples.zip)
+
+<img width=""1138"" height=""1178"" alt=""losslesscut-visual-crop"" src=""https://github.com/user-attachments/assets/6db46fd6-e5a9-467d-bdff-aeef17971f61"" />",
+65,"HI.
+PLANKA Community does not have SSO support anymore ",
+706,"oh, works now",
